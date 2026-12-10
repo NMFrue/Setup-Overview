@@ -62,5 +62,5 @@ Es ist wichtig, das die Befehle von oben nach unten ausgeführt werden können. 
 ## Anleitungen
 
 - Git installation und einrichtung
-- Vue.js installation und einrichtung
+- [Vue.js 3 unter Windows installieren und starten](vue-js-3-windows.md)
 - CICD Installation und einrichtung
