@@ -31,7 +31,9 @@ Wenn es nicht installiert ist folge zunächst die anleitung (Anleitung für Node
 
 ````
 
-Die Schritte Selber müssen so definiert werden
+Die Schritte Selber müssen auf eine dieser Arten definiert werden
+
+**Comandozeilenbefehle:**
 
 ````markdown
 
@@ -44,6 +46,41 @@ Die Schritte Selber müssen so definiert werden
 <kurze erkährung des commands. Dieser erklährung sollte sich kurz halten>
 
 ````
+
+**Code Änderungen:**
+
+````markdown
+
+## [nötig] <Erklährung des Schritts als überschrift> #tag-für-überschrift-wenn-darauf-verwiesen-werden-muss
+
+Datei: /dateipfad/im/projekt/datei.json
+
+```json
+<Hier kommt der abschnitt mit einer code änderung rein mit etwas code vor und hinter der änderung>
+ "scripts": {
+     "dev": "vite",
+    "build": "run-p type-check \"build-only {@}\" --",
+    "preview": "vite preview", <-- Markierung der änderung. Beschreibung und nutzen.
+    "build-only": "vite build",
+    "type-check": "vue-tsc --build"
+  },
+```
+
+<kurze Erklährung der nötigen Änderung>
+
+**Beispiel** 
+
+Datei: /dateipfad/im/projekt/datei.json
+
+```js
+<hier kommt der Beispiel code rein>
+```
+
+<Erklährung des beispiels und nutzen>
+
+
+````
+
 
 in den Eckigen Klammern soll die notwendigkeit stehen.
 Diese Stati sind möglich:
