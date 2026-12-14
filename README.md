@@ -98,6 +98,18 @@ Es ist wichtig, das die Befehle von oben nach unten ausgeführt werden können. 
 
 ## Anleitungen
 
-- Git installation und einrichtung
 - [Vue.js 3 unter Windows installieren und starten](vue-js-3-windows.md)
 - CICD Installation und einrichtung
+
+### Vue-3-Übungsprojekt mit Aufgabenliste
+
+Arbeite die Kapitel in dieser Reihenfolge ab. Führe die PowerShell-Befehle im Projektordner aus. Wenn du für einen Schritt einen anderen Ordner brauchst, steht er dort. Dateipfade wie `/src/App.vue` beginnen am Projektordner. Wenn ein Schritt eine ganze Datei zeigt, speichere den gezeigten Inhalt unter diesem Pfad.
+
+1. [Vue 3 mit Composition API und TypeScript](vue-composition-typescript.md)
+2. [Git einrichten und den Projektverlauf in Commits festhalten](git-projektverlauf.md)
+3. [Vue Router einrichten und bei Bedarf Pinia verwenden](vue-router-pinia.md)
+4. [REST-API anbinden, CRUD vorbereiten und Ladezustände anzeigen](vue-rest-crud.md)
+5. [Wiederverwendbare Komponenten, Formularvalidierung, Suche, Filter und Pagination](vue-listen-und-formulare.md)
+6. [Das Projekt mit SCSS gestalten](vue-scss.md)
+7. [Unit-Tests mit Vitest und einen E2E-Test mit Playwright ausführen](vue-tests.md)
+8. [Produktionsbuild mit Vite erzeugen und lokal prüfen](vite-produktionsbuild.md)

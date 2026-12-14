@@ -1,0 +1,217 @@
+# Unit-Tests mit Vitest und E2E-Test mit Playwright einrichten
+
+Vitest prüft die Validierung, das Debouncing und die Pagination. Playwright öffnet die App in Chromium und prüft das Anlegen, Bearbeiten, Wiederfinden und Löschen einer Aufgabe mit einem eigenen API-Prozess.
+
+## dependencies.
+
+### Fertige Aufgabenliste mit REST-API
+
+```powershell
+Test-Path -LiteralPath 'server/tasks.mjs', 'src/composables/useTaskQuery.ts', 'src/components/TaskForm.vue' -PathType Leaf
+npm.cmd run type-check
+```
+
+Die drei Prüfungen geben `True` aus, der Typcheck endet ohne Fehler. Fehlt der Server, folge der [REST-Anleitung](vue-rest-crud.md). Fehlen Listenlogik oder Formular, folge der [Anleitung für Formulare und Listen](vue-listen-und-formulare.md).
+
+## [nötig] Vitest installieren und Unit-Test-Skript anlegen
+
+```powershell
+npm.cmd install --save-dev vitest
+npm.cmd pkg set 'scripts.test:unit=vitest run'
+```
+
+`vitest run` führt die Tests einmal aus und beendet sich danach. [Vitest installieren](https://vitest.dev/guide/)
+
+## [nötig] Vitest auf Unit-Tests beschränken
+
+Datei: `/vitest.config.ts`
+
+```ts
+import { defineConfig } from 'vitest/config'
+
+export default defineConfig({
+  test: { include: ['src/**/*.test.ts'] },
+})
+```
+
+Diese Konfiguration sammelt Logiktests im Quellordner. Die Browser-Tests übernimmt Playwright im Ordner `e2e`.
+
+## [nötig] Titelvalidierung testen
+
+Datei: `/src/validation/task.test.ts`
+
+```ts
+import { describe, expect, it } from 'vitest'
+import { validateTaskTitle } from './task'
+
+describe('validateTaskTitle', () => {
+  it('weist leere und zu kurze Titel zurück', () => {
+    expect(validateTaskTitle('   ')).toBe('Gib mindestens 3 Zeichen ein.')
+    expect(validateTaskTitle('ab')).toBe('Gib mindestens 3 Zeichen ein.')
+  })
+
+  it('akzeptiert gültige Titel und prüft die Obergrenze', () => {
+    expect(validateTaskTitle('  Vue  ')).toBe('')
+    expect(validateTaskTitle('x'.repeat(80))).toBe('')
+    expect(validateTaskTitle('x'.repeat(81))).toBe('Gib höchstens 80 Zeichen ein.')
+  })
+})
+```
+
+Die Tests decken leere Eingaben und beide Längengrenzen ab.
+
+## [nötig] Debouncing und Pagination testen
+
+Datei: `/src/composables/useTaskQuery.test.ts`
+
+```ts
+import { effectScope, nextTick, ref } from 'vue'
+import { describe, expect, it, vi } from 'vitest'
+import type { Task } from '../types/task'
+import { useTaskQuery } from './useTaskQuery'
+
+describe('useTaskQuery', () => {
+  it('wendet erst nach dem letzten Timer die jüngste Suche an', async () => {
+    vi.useFakeTimers()
+    const scope = effectScope()
+    try {
+      const tasks = ref<Task[]>([
+        { id: '1', title: 'Vue ausprobieren', done: true },
+        { id: '2', title: 'API anbinden', done: false },
+      ])
+      const query = scope.run(() => useTaskQuery(tasks))!
+
+      query.search.value = 'api'
+      await nextTick()
+      vi.advanceTimersByTime(200)
+      query.search.value = 'vue'
+      await nextTick()
+      vi.advanceTimersByTime(299)
+      expect(query.visibleTasks.value).toHaveLength(2)
+
+      vi.advanceTimersByTime(1)
+      expect(query.visibleTasks.value.map((task) => task.id)).toEqual(['1'])
+    } finally {
+      scope.stop()
+      vi.useRealTimers()
+    }
+  })
+
+  it('wechselt nach einem Löschvorgang auf eine gültige Seite', async () => {
+    const scope = effectScope()
+    try {
+      const tasks = ref<Task[]>(Array.from({ length: 6 }, (_, index) => ({
+        id: String(index + 1), title: `Aufgabe ${index + 1}`, done: false,
+      })))
+      const query = scope.run(() => useTaskQuery(tasks))!
+
+      query.page.value = 2
+      expect(query.visibleTasks.value.map((task) => task.id)).toEqual(['6'])
+
+      tasks.value = tasks.value.slice(0, 5)
+      await nextTick()
+      expect(query.page.value).toBe(1)
+      expect(query.visibleTasks.value).toHaveLength(5)
+    } finally {
+      scope.stop()
+    }
+  })
+})
+```
+
+Die künstliche Uhr macht beide Eingaben reproduzierbar. `scope.stop()` räumt die Vue-Watcher nach jedem Test auf.
+
+## [nötig] Unit-Tests ausführen
+
+```powershell
+npm.cmd run test:unit
+```
+
+Vitest sollte zwei Testdateien mit insgesamt vier bestandenen Tests melden.
+
+## [nötig] Playwright und Chromium installieren
+
+```powershell
+npm.cmd install --save-dev @playwright/test
+npx.cmd playwright install chromium
+npm.cmd pkg set 'scripts.test:e2e=playwright test'
+New-Item -ItemType Directory -Force -Path 'e2e' | Out-Null
+```
+
+Playwright lädt eine passende Chromium-Version und führt den Browser-Test mit `test:e2e` aus. [Playwright installieren](https://playwright.dev/docs/intro)
+
+## [nötig] Start der Testserver konfigurieren
+
+Datei: `/playwright.config.ts`
+
+```ts
+import { defineConfig } from '@playwright/test'
+
+const api = 'http://127.0.0.1:3002'
+const app = 'http://127.0.0.1:4174'
+
+export default defineConfig({
+  testDir: './e2e',
+  use: { baseURL: app, browserName: 'chromium' },
+  webServer: [
+    {
+      command: 'node server/tasks.mjs 3002',
+      url: `${api}/api/tasks`,
+      reuseExistingServer: false,
+    },
+    {
+      command: 'npm run dev -- --host 127.0.0.1 --port 4174 --strictPort',
+      url: app,
+      env: { TASKS_API_TARGET: api },
+      reuseExistingServer: false,
+    },
+  ],
+})
+```
+
+Playwright startet App und API, wartet auf beide URLs und beendet die Prozesse nach dem Test. Die API auf Port `3002` startet mit frischen Beispieldaten. Der Test greift über den Vite-Proxy auf diese API zu. [Testserver in Playwright](https://playwright.dev/docs/test-webserver)
+
+## [nötig] Einen CRUD-Ablauf im Browser testen
+
+Datei: `/e2e/tasks.spec.ts`
+
+```ts
+import { expect, test } from '@playwright/test'
+
+test('Aufgabe validieren, anlegen, bearbeiten, nachladen und löschen', async ({ page }) => {
+  const title = 'E2E-Testaufgabe'
+  const edited = 'E2E-Testaufgabe bearbeitet'
+  await page.goto('/')
+
+  await page.getByRole('button', { name: 'Aufgabe anlegen' }).click()
+  await expect(page.getByRole('alert')).toHaveText('Gib mindestens 3 Zeichen ein.')
+
+  await page.getByLabel('Titel').fill(title)
+  await page.getByRole('button', { name: 'Aufgabe anlegen' }).click()
+  const createdRow = page.getByRole('listitem').filter({ hasText: title })
+  await expect(createdRow).toBeVisible()
+
+  await createdRow.getByRole('button', { name: 'Bearbeiten' }).click()
+  await page.getByLabel('Titel').fill(edited)
+  await page.getByRole('button', { name: 'Änderungen speichern' }).click()
+  const editedRow = page.getByRole('listitem').filter({ hasText: edited })
+  await expect(editedRow).toBeVisible()
+
+  await page.reload()
+  await page.getByRole('searchbox', { name: 'Suche' }).fill(edited)
+  await expect(editedRow).toBeVisible()
+
+  await editedRow.getByRole('button', { name: 'Löschen' }).click()
+  await expect(page.getByText('Keine Aufgaben passen zur Auswahl.')).toBeVisible()
+})
+```
+
+Der Test benutzt dieselben Bedienelemente wie ein Nutzer. Das Neuladen und die Suche prüfen, dass der Server die Änderung gespeichert hat.
+
+## [nötig] E2E-Test ausführen
+
+```powershell
+npm.cmd run test:e2e
+```
+
+Playwright sollte `1 passed` melden. Die Testdateien, Konfiguration und das aktualisierte `package-lock.json` gehören in den Test-Commit. Weiter mit dem [Vite-Produktionsbuild](vite-produktionsbuild.md).
