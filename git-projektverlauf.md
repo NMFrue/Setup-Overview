@@ -10,7 +10,7 @@ Lege einen ersten Commit für das lauffähige Grundprojekt an. Halte weitere Än
 Test-Path -LiteralPath 'package.json' -PathType Leaf
 ```
 
-`True` bestätigt, dass die Projektdatei im aktuellen Ordner liegt. Bei `False` öffne PowerShell im Projektordner oder [lege das TypeScript-Grundprojekt an](vue-composition-typescript.md).
+`True` bestätigt, dass die Projektdatei im aktuellen Ordner liegt. Bei `False` öffne PowerShell im Projektordner oder [lege ein Vue-Grundprojekt mit TypeScript an](vue-js-3-windows.md#nötig-vue-3-projekt-erstellen-grundprojekt).
 
 ### Vue-App
 
@@ -18,7 +18,7 @@ Test-Path -LiteralPath 'package.json' -PathType Leaf
 Test-Path -LiteralPath 'src/App.vue' -PathType Leaf
 ```
 
-`True` bestätigt, dass die App-Komponente vorhanden ist. Bei `False` folge dem Schritt [App mit der Aufgabenseite verbinden](vue-composition-typescript.md#nötig-app-mit-der-aufgabenseite-verbinden).
+`True` bestätigt, dass die App-Komponente vorhanden ist. Bei `False` folge dem Schritt [App mit der Aufgabenseite verbinden](vue-aufgabenliste-grundlage.md#nötig-app-mit-der-aufgabenseite-verbinden).
 
 ### Git
 

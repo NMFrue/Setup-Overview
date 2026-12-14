@@ -37,6 +37,8 @@ Die Ausgabe zeigt die npm-Version. Wenn der Befehl fehlt, folge der [Anleitung z
 
 Gib jeder Voraussetzung einen eigenen Unterabschnitt mit einem Prüfbefehl. Schreibe direkt darunter, woran man den Erfolg erkennt und welcher Schritt bei einer fehlenden Voraussetzung folgt.
 
+Eine Installationsanleitung endet beim lauffähigen Grundprojekt. Projektspezifische Dateien gehören in ein eigenes Übungskapitel.
+
 Die Schritte Selber müssen auf eine dieser Arten definiert werden
 
 **Comandozeilenbefehle:**
@@ -106,14 +108,15 @@ Schreibe bei fehlgeschlagenen Prüfungen direkt dazu, zu welchem Schritt man zur
 
 ## Anleitungen
 
-- [Vue.js 3 unter Windows installieren und starten](vue-js-3-windows.md)
+- [Vue.js 3 unter Windows mit JavaScript oder TypeScript einrichten](vue-js-3-windows.md)
+- [TypeScript in einem Vue-Projekt prüfen](vue-composition-typescript.md)
 - CICD Installation und einrichtung
 
 ### Vue-3-Übungsprojekt mit Aufgabenliste
 
-Arbeite die Kapitel in dieser Reihenfolge ab. Führe die PowerShell-Befehle einzeln im Projektordner aus. Wenn ein Befehl scheitert, kläre die Ursache vor dem nächsten. Dateipfade wie `/src/App.vue` beginnen am Projektordner. Bei einem Paketdownloadfehler hilft die [Prüfung der npm-Registry und des lokalen Caches](vue-composition-typescript.md#skippable-registry-verbindung-bei-einem-downloadfehler-prüfen).
+Lege zuerst ein Vue-Grundprojekt mit der Variante `--typescript` an, wie in der [Vue-Installation](vue-js-3-windows.md) beschrieben. Arbeite dann die folgenden Kapitel in Reihenfolge ab. Führe die PowerShell-Befehle einzeln im Projektordner aus. Wenn ein Befehl scheitert, kläre die Ursache vor dem nächsten. Dateipfade wie `/src/App.vue` beginnen am Projektordner. Bei einem Paketdownloadfehler hilft die [Prüfung der npm-Registry und des lokalen Caches](vue-js-3-windows.md#skippable-registry-verbindung-bei-einem-downloadfehler-prüfen).
 
-1. [Vue 3 mit Composition API und TypeScript](vue-composition-typescript.md)
+1. [Eine Aufgabenseite mit Composition API und TypeScript bauen](vue-aufgabenliste-grundlage.md)
 2. [Git einrichten und den Projektverlauf in Commits festhalten](git-projektverlauf.md)
 3. [Vue Router für die Navigation einrichten](vue-router.md)
 4. [REST-API anbinden, CRUD vorbereiten und Ladezustände anzeigen](vue-rest-crud.md)

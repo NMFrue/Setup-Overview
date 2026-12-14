@@ -12,7 +12,7 @@ Prüfe die Voraussetzungen von oben nach unten in PowerShell im Projektordner. W
 Test-Path -LiteralPath 'src/main.ts' -PathType Leaf
 ```
 
-`True` bestätigt, dass der TypeScript-Einstiegspunkt vorhanden ist. Bei `False` öffne PowerShell im richtigen Projektordner oder [lege das TypeScript-Grundprojekt an](vue-composition-typescript.md).
+`True` bestätigt, dass der TypeScript-Einstiegspunkt vorhanden ist. Bei `False` öffne PowerShell im richtigen Projektordner oder [lege ein Vue-Grundprojekt mit TypeScript an](vue-js-3-windows.md).
 
 ### REST-API für den Playwright-Test
 
@@ -52,7 +52,7 @@ Test-Path -LiteralPath 'src/composables/useTaskQuery.ts' -PathType Leaf
 npm.cmd run type-check
 ```
 
-Fahre mit der Testinstallation fort, sobald der Typcheck ohne Fehler endet. Falls das Skript fehlt, folge dem [TypeScript-Prüfschritt im Grundprojekt](vue-composition-typescript.md#nötig-typescript-prüfen). Bei einem Typfehler öffne die im Fehler genannte Datei und prüfe sie gegen das entsprechende Kapitel.
+Fahre mit der Testinstallation fort, sobald der Typcheck ohne Fehler endet. Falls das Skript fehlt, folge dem [TypeScript-Prüfschritt](vue-composition-typescript.md#nötig-typescript-prüfen-typcheck). Bei einem Typfehler öffne die im Fehler genannte Datei und prüfe sie gegen das entsprechende Kapitel.
 
 ## [nötig] Vitest installieren
 
@@ -189,7 +189,7 @@ Vitest sollte zwei Testdateien mit insgesamt vier bestandenen Tests melden.
 npm.cmd install --save-dev @playwright/test
 ```
 
-Fahre nach erfolgreicher Installation mit dem Browser-Download fort. Bei einem Fehler beim Paketdownload prüfe [npm-Registry und Cache-Zugriff](vue-composition-typescript.md#skippable-registry-verbindung-bei-einem-downloadfehler-prüfen).
+Fahre nach erfolgreicher Installation mit dem Browser-Download fort. Bei einem Fehler beim Paketdownload prüfe [npm-Registry und Cache-Zugriff](vue-js-3-windows.md#skippable-registry-verbindung-bei-einem-downloadfehler-prüfen).
 
 ## [nötig] Chromium für Playwright herunterladen
 

@@ -10,7 +10,7 @@ Dieses optionale Kapitel ergänzt Abstände, Navigation und Listenlayout mit SCS
 Test-Path -LiteralPath 'src/App.vue' -PathType Leaf
 ```
 
-`True` bestätigt, dass du im Vue-Projekt bist. Bei `False` prüfe den Ordner oder [richte das TypeScript-Grundprojekt ein](vue-composition-typescript.md).
+`True` bestätigt, dass du im Vue-Projekt bist. Bei `False` prüfe den Ordner oder [richte das Vue-Grundprojekt mit TypeScript ein](vue-js-3-windows.md).
 
 ### Listenkomponente für die Aufgaben
 

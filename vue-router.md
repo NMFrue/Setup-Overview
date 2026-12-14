@@ -4,13 +4,13 @@ Vue Router ordnet URLs den Seiten `Aufgaben` und `Info` zu. Über die Navigation
 
 ## dependencies.
 
-### Vue 3 mit TypeScript
+### Aufgabenseite aus der Übung
 
 ```powershell
 Test-Path -LiteralPath 'src/views/TasksView.vue' -PathType Leaf
 ```
 
-`True` bestätigt, dass die Aufgabenseite im Projekt angelegt ist. Bei `False` folge der [Anleitung für Vue mit TypeScript](vue-composition-typescript.md).
+`True` bestätigt, dass die Aufgabenseite im Projekt angelegt ist. Bei `False` folge dem [Übungskapitel zur Aufgabenseite](vue-aufgabenliste-grundlage.md).
 
 ### Erfolgreicher Typcheck des Grundprojekts
 
@@ -18,7 +18,7 @@ Test-Path -LiteralPath 'src/views/TasksView.vue' -PathType Leaf
 npm.cmd run type-check
 ```
 
-Fahre nach einem Typcheck ohne Fehler fort. Falls der Befehl scheitert, gehe zum [TypeScript-Prüfschritt im Grundprojekt](vue-composition-typescript.md#nötig-typescript-prüfen) zurück.
+Fahre nach einem Typcheck ohne Fehler fort. Falls der Befehl scheitert, gehe zum [TypeScript-Prüfschritt](vue-composition-typescript.md#nötig-typescript-prüfen-typcheck) zurück.
 
 ## [nötig] Vue Router installieren
 
@@ -28,7 +28,7 @@ Wenn der Entwicklungsserver noch läuft, beende ihn mit `Strg+C`.
 npm.cmd install vue-router
 ```
 
-Fahre mit den Dateiänderungen fort, sobald npm Vue Router erfolgreich installiert hat. Bei einem Downloadfehler prüfe [npm-Registry und Cache-Zugriff](vue-composition-typescript.md#skippable-registry-verbindung-bei-einem-downloadfehler-prüfen).
+Fahre mit den Dateiänderungen fort, sobald npm Vue Router erfolgreich installiert hat. Bei einem Downloadfehler prüfe [npm-Registry und Cache-Zugriff](vue-js-3-windows.md#skippable-registry-verbindung-bei-einem-downloadfehler-prüfen).
 
 ## [nötig] Info-Seite anlegen
 

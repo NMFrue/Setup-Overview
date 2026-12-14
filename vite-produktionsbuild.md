@@ -10,7 +10,7 @@ Vite baut die Vue-App als statische Dateien unter `dist/`. Die lokale Vorschau d
 Test-Path -LiteralPath 'package.json' -PathType Leaf
 ```
 
-`True` bestätigt, dass die Projektdatei im aktuellen Ordner liegt. Bei `False` öffne PowerShell im Projektordner oder [lege das TypeScript-Grundprojekt an](vue-composition-typescript.md).
+`True` bestätigt, dass die Projektdatei im aktuellen Ordner liegt. Bei `False` öffne PowerShell im Projektordner oder [lege ein Vue-Grundprojekt mit TypeScript an](vue-js-3-windows.md).
 
 ### Build-Skript
 
@@ -18,7 +18,7 @@ Test-Path -LiteralPath 'package.json' -PathType Leaf
 npm.cmd pkg get scripts.build
 ```
 
-Die Ausgabe sollte den Build-Befehl zeigen, den das TypeScript-Setup erzeugt hat. Falls er fehlt, prüfe das [TypeScript-Grundprojekt](vue-composition-typescript.md).
+Die Ausgabe sollte den Build-Befehl zeigen, den die TypeScript-Variante erzeugt hat. Falls er fehlt, prüfe das [Vue-Grundprojekt](vue-js-3-windows.md).
 
 ### Skript für die lokale Vite-Vorschau
 
@@ -26,7 +26,7 @@ Die Ausgabe sollte den Build-Befehl zeigen, den das TypeScript-Setup erzeugt hat
 npm.cmd pkg get scripts.preview
 ```
 
-Die erwartete Ausgabe ist `"vite preview"`. Falls der Befehl fehlt, prüfe die Skripte des [TypeScript-Grundprojekts](vue-composition-typescript.md).
+Die erwartete Ausgabe ist `"vite preview"`. Falls der Befehl fehlt, prüfe die Skripte des [Vue-Grundprojekts](vue-js-3-windows.md).
 
 ### Übungs-API für die lokale Vorschau
 
