@@ -1,124 +1,31 @@
-# Vue-Projekt mit SCSS gestalten
+# Sass für SCSS in Vite installieren
 
-Dieses optionale Kapitel ergänzt Abstände, Navigation und Listenlayout mit SCSS. Vite verarbeitet die Datei beim Start und beim Produktionsbuild.
+Sass kompiliert SCSS zu CSS. Vite verarbeitet importierte SCSS-Dateien beim Start und beim Build. [Vite und CSS-Präprozessoren](https://vite.dev/guide/features.html#css-pre-processors)
 
 ## dependencies.
 
-### Vue-App
+### Vite in der Projektdatei
 
 ```powershell
-Test-Path -LiteralPath 'src/App.vue' -PathType Leaf
+npm.cmd pkg get dependencies.vite devDependencies.vite
 ```
 
-`True` bestätigt, dass du im Vue-Projekt bist. Bei `False` prüfe den Ordner oder [richte das Vue-Grundprojekt mit TypeScript ein](vue-js-3-windows.md).
+Eine Versionsangabe bestätigt, dass Vite in `package.json` eingetragen ist. `npm install` installiert die vorhandenen Projektpakete zusammen mit Sass. Falls der Eintrag fehlt, öffne PowerShell im Projektordner oder [richte ein Grundprojekt mit Vite ein](vue-js-3-windows.md).
 
-### Listenkomponente für die Aufgaben
+## [nötig] Sass installieren #sass-installieren
 
-```powershell
-Test-Path -LiteralPath 'src/components/TaskRow.vue' -PathType Leaf
-```
-
-`True` bestätigt, dass die Listenzeile vorhanden ist. Bei `False` folge der [Anleitung für Formulare und Listen](vue-listen-und-formulare.md), bevor du das Listenlayout gestaltest.
-
-## [skippable] Sass installieren #scss
-
-Beende einen noch laufenden Vite-Server mit `Strg+C`.
+Falls der Entwicklungsserver läuft, beende ihn mit `Strg+C`.
 
 ```powershell
 npm.cmd install --save-dev sass
 ```
 
-Sass kompiliert die SCSS-Datei zu CSS. Fahre nach Erfolg mit dem Ordner für die Stile fort. [Vite und CSS-Präprozessoren](https://vite.dev/guide/features.html#css-pre-processors)
+Bei einem Downloadfehler prüfe [npm-Registry und Cache-Zugriff](vue-js-3-windows.md#skippable-registry-verbindung-bei-einem-downloadfehler-prüfen).
 
-## [depends on #scss] Ordner für Stile vorbereiten
-
-```powershell
-New-Item -ItemType Directory -Force -Path 'src/assets' | Out-Null
-```
-
-In diesem Ordner speicherst du die SCSS-Datei.
-
-## [depends on #scss] Projektstile anlegen
-
-Datei: `/src/assets/tasks.scss`
-
-Lege die Datei neu an.
-
-```scss
-$space: 0.75rem;
-$accent: #145858;
-
-body {
-  margin: 0;
-  font: 1rem/1.5 system-ui, sans-serif;
-  color: #172323;
-  background: #f5f8f8;
-}
-
-button, input, select {
-  font: inherit;
-}
-
-.layout {
-  max-width: 46rem;
-  margin-inline: auto;
-  padding: 1.5rem;
-
-  nav, .task-controls, .task-row, fieldset {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: $space;
-  }
-
-  nav a {
-    color: $accent;
-
-    &[aria-current='page'] {
-      font-weight: 700;
-    }
-  }
-
-  .task-controls, .pagination {
-    margin-block: 1rem;
-  }
-
-  .task-list {
-    list-style: none;
-    padding: 0;
-  }
-
-  .task-row {
-    margin-block: $space;
-    padding: $space;
-    border: 1px solid #c9dada;
-    background: white;
-
-    span:first-child {
-      flex: 1 1 12rem;
-    }
-  }
-}
-```
-
-Die Variablen bündeln Abstand und Akzentfarbe. Die verschachtelten Regeln betreffen Elemente innerhalb von `.layout`.
-
-## [depends on #scss] Stile am Einstiegspunkt importieren
-
-Datei: `/src/main.ts`
-
-Füge diese Importzeile ganz oben in der Datei ein.
-
-```ts
-import './assets/tasks.scss'
-```
-
-Durch den Import lädt Vite die Stile für beide Routen. Er funktioniert auch, wenn du Pinia eingerichtet hast.
-
-## [depends on #scss] Darstellung prüfen
+## [nötig] Installiertes Paket prüfen
 
 ```powershell
-npm.cmd run dev
+npm.cmd ls sass --depth=0
 ```
 
-Starte bei Bedarf die [REST-API in einer zweiten PowerShell](vue-rest-crud.md#nötig-api-starten). Öffne die Adresse aus `Local` und mache das Browserfenster schmaler. Die Schaltflächen und Filter sollten bei wenig Platz umbrechen. Beende Vite mit `Strg+C` und halte die Änderung in einem eigenen Git-Commit fest. Weiter zu den [Tests](vue-tests.md).
+Ein Eintrag `sass@…` bestätigt die Installation. Falls er fehlt, springe zu [Sass installieren](#nötig-sass-installieren-sass-installieren). Die Verwendung im Übungsprojekt zeigt das [SCSS-Kapitel](vue-aufgabenliste-scss.md).

@@ -10,7 +10,7 @@ Vite baut die Vue-App als statische Dateien unter `dist/`. Die lokale Vorschau d
 Test-Path -LiteralPath 'package.json' -PathType Leaf
 ```
 
-`True` bestätigt, dass die Projektdatei im aktuellen Ordner liegt. Bei `False` öffne PowerShell im Projektordner oder [lege ein Vue-Grundprojekt mit TypeScript an](vue-js-3-windows.md).
+`True` bestätigt, dass die Projektdatei im aktuellen Ordner liegt. Bei `False` öffne PowerShell im Projektordner oder [lege ein Vue-Grundprojekt mit Vite an](vue-js-3-windows.md).
 
 ### Build-Skript
 
@@ -18,31 +18,7 @@ Test-Path -LiteralPath 'package.json' -PathType Leaf
 npm.cmd pkg get scripts.build
 ```
 
-Die Ausgabe sollte den Build-Befehl zeigen, den die TypeScript-Variante erzeugt hat. Falls er fehlt, prüfe das [Vue-Grundprojekt](vue-js-3-windows.md).
-
-### Skript für die lokale Vite-Vorschau
-
-```powershell
-npm.cmd pkg get scripts.preview
-```
-
-Die erwartete Ausgabe ist `"vite preview"`. Falls der Befehl fehlt, prüfe die Skripte des [Vue-Grundprojekts](vue-js-3-windows.md).
-
-### Übungs-API für die lokale Vorschau
-
-```powershell
-npm.cmd pkg get scripts.api
-```
-
-Die erwartete Ausgabe ist `"node server/tasks.mjs"`. Falls der Befehl fehlt, folge der [Anleitung zur REST-API](vue-rest-crud.md).
-
-### Aufgabenformular für die Browserprüfung
-
-```powershell
-Test-Path -LiteralPath 'src/components/TaskForm.vue' -PathType Leaf
-```
-
-`True` bestätigt, dass das Formular aus der Beispiel-App vorhanden ist. Bei `False` [ergänze Formular und Listenansicht](vue-listen-und-formulare.md).
+Die Ausgabe sollte das Build-Skript zeigen, zum Beispiel `vite build`. Falls er fehlt, prüfe das [Vue-Grundprojekt](vue-js-3-windows.md).
 
 ## [skippable] Abhängigkeiten aus dem Lockfile installieren
 
@@ -52,13 +28,13 @@ npm.cmd ci
 
 Führe diesen Schritt aus, wenn du das Projekt frisch ausgecheckt hast oder die Installation nach dem Stand in `package-lock.json` neu aufsetzen möchtest. `npm ci` richtet `node_modules` aus dem Lockfile neu ein. [npm ci](https://docs.npmjs.com/cli/commands/npm-ci/)
 
-## [nötig] Produktionsbuild erzeugen
+## [nötig] Produktionsbuild erzeugen #build
 
 ```powershell
 npm.cmd run build
 ```
 
-Das vom TypeScript-Setup erzeugte Build-Skript prüft die Typen und führt `vite build` aus. Vite legt `dist/index.html` und die gebündelten Dateien an. Fahre erst nach einem erfolgreichen Build mit der Prüfung und Vorschau fort. [Vite-Build](https://vite.dev/guide/build)
+Das Build-Skript ruft `vite build` auf. In einem Vue-Grundprojekt mit TypeScript führt es zusätzlich den Typcheck aus. Vite legt `dist/index.html` und die gebündelten Dateien an. Fahre erst nach einem erfolgreichen Build mit der Prüfung und Vorschau fort. [Vite-Build](https://vite.dev/guide/build)
 
 ## [nötig] Build-Dateien prüfen
 
@@ -69,24 +45,18 @@ Get-ChildItem -LiteralPath 'dist/assets'
 
 `True` bestätigt den HTML-Einstiegspunkt. In `dist/assets` sollte mindestens das JavaScript-Bundle liegen. Mit SCSS enthält der Ordner auch die erzeugten CSS-Dateien.
 
-## [nötig] Übungs-API für die Vorschau starten
-
-Falls die API bereits auf Port `3001` läuft, verwende diesen Prozess weiter. Andernfalls starte ihn mit folgendem Befehl.
+## [skippable] Skript für die lokale Vite-Vorschau prüfen #vorschau
 
 ```powershell
-npm.cmd run api
+npm.cmd pkg get scripts.preview
 ```
 
-Warte auf `Aufgaben-API auf http://127.0.0.1:3001/api/tasks` und lass das Fenster geöffnet.
+Führe diesen Schritt aus, wenn du den fertigen Build im Browser sehen möchtest. Die erwartete Ausgabe ist `"vite preview"`. Falls das Skript fehlt, prüfe die Skripte des [Vue-Grundprojekts](vue-js-3-windows.md).
 
-## [nötig] Produktionsbuild im Browser aufrufen
-
-Führe folgenden Befehl in einer zweiten PowerShell im Projektordner aus.
+## [depends on #vorschau] Produktionsbuild im Browser aufrufen
 
 ```powershell
 npm.cmd run preview
 ```
 
-Rufe die Adresse aus `Local` im Browser auf. Die Aufgabenseite sollte Daten von der laufenden API laden. Gib anschließend `/info` hinter der Basisadresse ein und prüfe, ob direkt die Info-Seite erscheint. Die Vorschau übernimmt standardmäßig den API-Proxy aus `server.proxy`. [Vite-Vorschau](https://vite.dev/config/preview-options#preview-proxy)
-
-Für eine spätere Bereitstellung liefert ein Webserver den Inhalt von `dist/` aus. Er muss `/api/*` an ein Backend weiterleiten und direkte Aufrufe von App-Routen wie `/info` auf `index.html` zurückfallen lassen. `vite preview` ist für die lokale Vorschau vorgesehen. [Statische Bereitstellung mit Vite](https://vite.dev/guide/static-deploy.html), [Vue Router im HTML5-Modus](https://router.vuejs.org/guide/essentials/history-mode.html)
+Rufe die Adresse aus `Local` im Browser auf. `vite preview` zeigt den vorhandenen Build lokal an. Für die [Aufgabenlisten-Übung mit REST-API](vue-aufgabenliste-build.md) startest du zusätzlich deren Backend. [Statische Bereitstellung mit Vite](https://vite.dev/guide/static-deploy.html)

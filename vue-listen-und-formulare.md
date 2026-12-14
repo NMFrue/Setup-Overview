@@ -4,14 +4,6 @@ Ergänze die Aufgabenseite um ein Formular zum Anlegen und Bearbeiten, eine wied
 
 ## dependencies.
 
-### Lokale REST-API für Aufgaben
-
-```powershell
-Test-Path -LiteralPath 'server/tasks.mjs' -PathType Leaf
-```
-
-`True` bestätigt, dass die Serverdatei vorhanden ist. Bei `False` folge der [Anleitung zur REST-API](vue-rest-crud.md).
-
 ### Verbindung der Vue-Aufgabenseite zur REST-API
 
 ```powershell
@@ -20,13 +12,13 @@ Test-Path -LiteralPath 'src/composables/useTasks.ts' -PathType Leaf
 
 `True` bestätigt, dass das Composable für Laden und Speichern vorhanden ist. Bei `False` setze beim [Anbinden der API an Vue](vue-rest-crud.md#nötig-typisierten-api-client-schreiben) an und arbeite das Kapitel zu Ende.
 
-## [nötig] Ordner für Komponenten und Validierung anlegen
+## [nötig] Ordner für Komponenten, Listenlogik und Validierung anlegen #listenordner
 
 ```powershell
-New-Item -ItemType Directory -Force -Path 'src/components', 'src/validation' | Out-Null
+New-Item -ItemType Directory -Force -Path 'src/components', 'src/composables', 'src/validation' | Out-Null
 ```
 
-Benutze dafür ein eigenes PowerShell-Fenster, wenn API und Entwicklungsserver bereits laufen. In den Ordnern legst du die wiederverwendbaren Komponenten und die Validierung an.
+Benutze dafür ein eigenes PowerShell-Fenster, wenn API und Entwicklungsserver bereits laufen. In den Ordnern legst du die Komponenten, die Listenlogik und die Validierung an.
 
 ## [nötig] Regeln für den Aufgabentitel definieren
 
@@ -266,11 +258,11 @@ Der Schlüssel des Formulars wechselt beim Bearbeiten einer anderen Aufgabe oder
 npm.cmd run type-check
 ```
 
-Öffne die App nach einem Typcheck ohne Fehler. Falls die Prozesse noch fehlen, starte die [REST-API](vue-rest-crud.md#nötig-api-starten) und den [Vite-Entwicklungsserver](vue-rest-crud.md#nötig-laden-und-fehlerbehandlung-im-browser-prüfen) in jeweils einer eigenen PowerShell. Kontrolliere diese Abläufe.
+Für die Browserprüfung brauchst du die laufende Aufgaben-API. Falls das Backend fehlt, [lege es im REST-Kapitel an](vue-rest-crud.md#nötig-lokales-rest-backend-anlegen). Starte bei Bedarf die [REST-API](vue-rest-crud.md#nötig-api-starten) und den [Vite-Entwicklungsserver](vue-rest-crud.md#nötig-laden-und-fehlerbehandlung-im-browser-prüfen) in jeweils einer eigenen PowerShell. Öffne die App nach dem Typcheck und kontrolliere diese Abläufe.
 
 - `Aufgabe anlegen` mit leeren Eingabefeldern zeigt die Validierung an. Ein gültiger Titel erzeugt einen Eintrag.
 - `Bearbeiten` füllt das Formular mit der gewählten Aufgabe. Ändere Titel oder Status und speichere. Ein Neuladen liest die Änderung vom laufenden Server.
 - `Löschen` entfernt die gewählte Aufgabe. Lege für diese Prüfung zuerst eine Testaufgabe an.
 - Bei sechs Aufgaben und Status `Alle` stehen auf Seite 1 fünf Einträge und auf Seite 2 ein Eintrag. Tippe danach `vue` in die Suche und wähle `Erledigt`. Du solltest `Vue ausprobieren` sehen. Bei einer Suche ohne Treffer erscheint „Keine Aufgaben passen zur Auswahl.“
 
-[Halte den Zwischenstand in Git fest](git-projektverlauf.md#nötig-nach-jedem-abgeschlossenen-kapitel-einen-commit-festhalten). Danach kannst du [SCSS ergänzen](vue-scss.md) oder mit den [Tests](vue-tests.md) fortfahren.
+[Halte den Zwischenstand in Git fest](git-projektverlauf.md#nötig-nach-jedem-abgeschlossenen-kapitel-einen-commit-festhalten). Danach kannst du [die Aufgabenliste mit SCSS gestalten](vue-aufgabenliste-scss.md) oder mit den [Tests](vue-tests.md) fortfahren.

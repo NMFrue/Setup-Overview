@@ -39,6 +39,8 @@ Gib jeder Voraussetzung einen eigenen Unterabschnitt mit einem Prüfbefehl. Schr
 
 Eine Installationsanleitung endet beim lauffähigen Grundprojekt. Projektspezifische Dateien gehören in ein eigenes Übungskapitel.
 
+Unter `dependencies.` einer Installationsanleitung stehen nur Voraussetzungen für das Werkzeug. Benötigt ein Beispiel bestimmte Seiten, Komponenten oder eine API, prüfe sie im zugehörigen Übungskapitel. Wird etwas erst für die Browserprüfung gebraucht, nenne es bei diesem Schritt.
+
 Die Schritte Selber müssen auf eine dieser Arten definiert werden
 
 **Comandozeilenbefehle:**
@@ -110,6 +112,13 @@ Schreibe bei fehlgeschlagenen Prüfungen direkt dazu, zu welchem Schritt man zur
 
 - [Vue.js 3 unter Windows mit JavaScript oder TypeScript einrichten](vue-js-3-windows.md)
 - [TypeScript in einem Vue-Projekt prüfen](vue-composition-typescript.md)
+- [Git für Windows und einen lokalen Projektverlauf einrichten](git-projektverlauf.md)
+- [Vue Router installieren](vue-router.md)
+- [Pinia installieren](vue-pinia.md)
+- [Sass für SCSS in Vite installieren](vue-scss.md)
+- [Vitest installieren](vitest.md)
+- [Playwright mit Chromium einrichten](playwright.md)
+- [Produktionsbuild mit Vite erzeugen](vite-produktionsbuild.md)
 - CICD Installation und einrichtung
 
 ### Vue-3-Übungsprojekt mit Aufgabenliste
@@ -118,11 +127,14 @@ Lege zuerst ein Vue-Grundprojekt mit der Variante `--typescript` an, wie in der 
 
 1. [Eine Aufgabenseite mit Composition API und TypeScript bauen](vue-aufgabenliste-grundlage.md)
 2. [Git einrichten und den Projektverlauf in Commits festhalten](git-projektverlauf.md)
-3. [Vue Router für die Navigation einrichten](vue-router.md)
+3. [Navigation für die Aufgabenliste einrichten](vue-aufgabenliste-routing.md)
 4. [REST-API anbinden, CRUD vorbereiten und Ladezustände anzeigen](vue-rest-crud.md)
 5. [Wiederverwendbare Komponenten, Formularvalidierung, Suche, Filter und Pagination](vue-listen-und-formulare.md)
-6. [Das Projekt mit SCSS gestalten](vue-scss.md)
-7. [Unit-Tests mit Vitest und einen E2E-Test mit Playwright ausführen](vue-tests.md)
-8. [Produktionsbuild mit Vite erzeugen und lokal prüfen](vite-produktionsbuild.md)
+6. [Aufgabenliste mit SCSS gestalten](vue-aufgabenliste-scss.md)
+7. [Unit-Tests für die Aufgabenliste mit Vitest schreiben](vue-tests.md)
+8. [Einen Browsertest für die Aufgabenliste mit Playwright schreiben](vue-aufgabenliste-e2e.md)
+9. [Produktionsbuild der Aufgabenliste mit API prüfen](vue-aufgabenliste-build.md)
 
-Optional nach Kapitel 3: [Gemeinsamen Vue-Zustand mit Pinia verwalten](vue-pinia.md).
+Die Reihenfolge gilt für den vollständigen Lernpfad. Wenn du direkt die REST-Anbindung üben möchtest, kannst du nach Kapitel 1 zu Kapitel 4 springen.
+
+Optional nach Kapitel 3: [Gemeinsame Hinweise in der Aufgabenliste mit Pinia steuern](vue-aufgabenliste-pinia.md).

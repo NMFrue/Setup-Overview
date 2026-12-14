@@ -1,26 +1,16 @@
-# REST-API anbinden und CRUD-Operationen vorbereiten
+# REST-API und CRUD für die Aufgabenliste einrichten
 
 Die Aufgabenliste liest ihre Daten von einer lokalen REST-API. Dieselbe API unterstützt das Anlegen, Bearbeiten und Löschen. Der kleine Node.js-Server ist das Backend für die Übung. Er speichert Änderungen im Arbeitsspeicher und lädt seine Beispieldaten bei jedem Neustart erneut.
 
 ## dependencies.
 
-Für das Übungsprojekt wird die Aufgabenseite über Vue Router eingeblendet. Prüfe deshalb zuerst die Navigation des Beispiels.
-
-### Router-Konfiguration
+### Datenmodell der Aufgabenliste
 
 ```powershell
-Test-Path -LiteralPath 'src/router.ts' -PathType Leaf
+Test-Path -LiteralPath 'src/types/task.ts' -PathType Leaf
 ```
 
-`True` bestätigt, dass die Router-Datei im Projekt liegt. Bei `False` [richte Vue Router ein](vue-router.md).
-
-### Installiertes Vue-Router-Paket
-
-```powershell
-npm.cmd ls vue-router --depth=0
-```
-
-Ein Eintrag `vue-router@…` bestätigt, dass das Paket installiert ist. Falls der Eintrag fehlt, [installiere Vue Router](vue-router.md#nötig-vue-router-installieren).
+`True` bestätigt, dass die Datei mit den Typen für API-Client und Composable vorhanden ist. Bei `False` [lege das Datenmodell an](vue-aufgabenliste-grundlage.md#nötig-datenmodell-definieren).
 
 ## [nötig] Ordner für API und Vue-Logik anlegen
 
@@ -305,7 +295,7 @@ Der erste Abruf läuft beim Einblenden der Seite. Beim Verlassen der Seite wird 
 
 Datei: `/src/views/TasksView.vue`
 
-Ersetze den bisherigen Dateiinhalt.
+Lege die Datei an oder ersetze ihren bisherigen Inhalt.
 
 ```vue
 <script setup lang="ts">
@@ -339,6 +329,8 @@ npm.cmd run type-check
 Starte den Entwicklungsserver nach einem Typcheck ohne Fehler. Die API läuft weiter in der ersten PowerShell.
 
 ## [nötig] Laden und Fehlerbehandlung im Browser prüfen
+
+Für die Browserprüfung kann `TasksView.vue` direkt aus `App.vue` oder über eine Route angezeigt werden. Wenn die Aufgabenseite noch nicht eingebunden ist, folge dem Schritt [App mit der Aufgabenseite verbinden](vue-aufgabenliste-grundlage.md#nötig-app-mit-der-aufgabenseite-verbinden).
 
 ```powershell
 npm.cmd run dev

@@ -4,13 +4,13 @@ Prüfe, ob die TypeScript-Variante deines Vue-Grundprojekts bereit ist. In einer
 
 ## dependencies.
 
-### Vue-Grundprojekt mit TypeScript
+### npm-Skript für den Typcheck
 
 ```powershell
-Test-Path -LiteralPath 'src/main.ts' -PathType Leaf
+npm.cmd pkg get scripts.type-check
 ```
 
-`True` bestätigt, dass der TypeScript-Einstiegspunkt im aktuellen Projektordner liegt. Bei `False` prüfe zuerst den geöffneten Ordner. Lege bei Bedarf ein Grundprojekt an und wähle dabei die TypeScript-Variante. [Vue-3-Projekt erstellen](vue-js-3-windows.md#nötig-vue-3-projekt-erstellen-grundprojekt)
+Die TypeScript-Variante von `create-vue` gibt `"vue-tsc --build"` aus. Bei `{}` oder einem Fehler prüfe den Projektordner und den Eintrag `scripts.type-check` in `package.json`. Wenn du noch kein TypeScript-Projekt angelegt hast, wähle die TypeScript-Variante im Vue-Setup. [Vue-3-Projekt erstellen](vue-js-3-windows.md#nötig-vue-3-projekt-erstellen-grundprojekt)
 
 ### Installiertes Vue-Typprüfwerkzeug
 

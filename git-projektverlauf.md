@@ -4,29 +4,13 @@ Lege einen ersten Commit für das lauffähige Grundprojekt an. Halte weitere Än
 
 ## dependencies.
 
-### Vue-Projektordner
-
-```powershell
-Test-Path -LiteralPath 'package.json' -PathType Leaf
-```
-
-`True` bestätigt, dass die Projektdatei im aktuellen Ordner liegt. Bei `False` öffne PowerShell im Projektordner oder [lege ein Vue-Grundprojekt mit TypeScript an](vue-js-3-windows.md#nötig-vue-3-projekt-erstellen-grundprojekt).
-
-### Vue-App
-
-```powershell
-Test-Path -LiteralPath 'src/App.vue' -PathType Leaf
-```
-
-`True` bestätigt, dass die App-Komponente vorhanden ist. Bei `False` folge dem Schritt [App mit der Aufgabenseite verbinden](vue-aufgabenliste-grundlage.md#nötig-app-mit-der-aufgabenseite-verbinden).
-
 ### Git
 
 ```powershell
 git --version
 ```
 
-Wenn eine Versionsnummer erscheint, steige bei der Einrichtung des Repositorys ein. Wenn PowerShell Git nicht findet, folge dem [Installationsschritt für Git for Windows](#skippable-git-for-windows-installieren).
+Wenn eine Versionsnummer erscheint, gehe zu [Projektordner prüfen](#nötig-projektordner-prüfen-projektordner). Wenn PowerShell Git nicht findet, folge dem [Installationsschritt für Git for Windows](#skippable-git-for-windows-installieren).
 
 ## [skippable] Git for Windows installieren
 
@@ -35,6 +19,16 @@ Start-Process 'https://git-scm.com/install/windows'
 ```
 
 Lade den Standalone-Installer für `x64` oder `ARM64` herunter und öffne ihn. Im Assistenten wählst du bei der PATH-Frage **Git from the command line and also from 3rd-party software**. Öffne danach eine neue PowerShell im Projektordner und wiederhole `git --version`. [Offizielle Git-Installation für Windows](https://git-scm.com/install/windows)
+
+## [nötig] Projektordner prüfen #projektordner
+
+Öffne PowerShell in dem Ordner, dessen Änderungen du in Git festhalten willst.
+
+```powershell
+Get-Location
+```
+
+Fahre fort, wenn PowerShell den gewünschten Projektordner anzeigt.
 
 ## [nötig] Repository einrichten und Stammordner prüfen
 
@@ -56,11 +50,11 @@ git config --local user.email (Read-Host 'E-Mail-Adresse für die Git-Commits')
 
 Gib bei jeder Rückfrage den gewünschten Wert ein und drücke Enter. Name und E-Mail stehen in den Commits und gelten für dieses Repository.
 
-## [nötig] Regeln für erzeugte Dateien ergänzen
+## [skippable] Erzeugte Dateien eines Vue-Projekts ignorieren
 
 Datei: `/.gitignore`
 
-Ergänze fehlende Zeilen aus diesem Block in der vom Vue-Setup angelegten Datei.
+Führe diesen Schritt für das Vue-Übungsprojekt aus. Ergänze fehlende Zeilen aus dem Block in der `.gitignore`.
 
 ```gitignore
 node_modules/
@@ -81,12 +75,12 @@ git add -- .
 git diff --cached --stat
 ```
 
-Prüfe die Liste der vorgemerkten Dateien. Sie sollte zum Grundprojekt gehören und `package-lock.json` enthalten. Bei einer versehentlich vorgemerkten Datei kannst du in einem neuen Repository mit `git rm --cached -- <Dateipfad>` nur die Vormerkung entfernen.
+Prüfe die Liste der vorgemerkten Dateien. Sie sollte zum gewählten Projekt gehören. Im Vue-Übungsprojekt gehört auch `package-lock.json` in den Commit. Bei einer versehentlich vorgemerkten Datei kannst du in einem neuen Repository mit `git rm --cached -- <Dateipfad>` nur die Vormerkung entfernen.
 
 ## [nötig] Geprüften Stand speichern
 
 ```powershell
-git commit -m 'Vue-Grundprojekt mit TypeScript einrichten'
+git commit -m 'Projektgrundlage einrichten'
 git log -1 --oneline
 ```
 
@@ -120,4 +114,4 @@ git log --oneline --graph
 git status --short
 ```
 
-Der Verlauf sollte die abgeschlossenen Schritte in verständlichen Commits zeigen. Eine leere Ausgabe bei `git status --short` bedeutet, dass der Arbeitsbaum sauber ist. Als Nächstes folgt die [Navigation mit Vue Router](vue-router.md).
+Der Verlauf sollte die abgeschlossenen Schritte in verständlichen Commits zeigen. Eine leere Ausgabe bei `git status --short` bedeutet, dass der Arbeitsbaum sauber ist. Im Übungsprojekt folgt die [Navigation der Aufgabenliste](vue-aufgabenliste-routing.md).
