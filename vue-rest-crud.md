@@ -4,14 +4,23 @@ Die Aufgabenliste liest ihre Daten von einer lokalen REST-API. Dieselbe API unte
 
 ## dependencies.
 
-### Vue-Projekt mit Vue Router
+Für das Übungsprojekt wird die Aufgabenseite über Vue Router eingeblendet. Prüfe deshalb zuerst die Navigation des Beispiels.
+
+### Router-Konfiguration
 
 ```powershell
 Test-Path -LiteralPath 'src/router.ts' -PathType Leaf
+```
+
+`True` bestätigt, dass die Router-Datei im Projekt liegt. Bei `False` [richte Vue Router ein](vue-router.md).
+
+### Installiertes Vue-Router-Paket
+
+```powershell
 npm.cmd ls vue-router --depth=0
 ```
 
-`True` und ein Eintrag `vue-router@…` zeigen, dass Router-Datei und Paket vorhanden sind. Falls die Prüfung fehlschlägt, folge der [Anleitung für Vue Router](vue-router-pinia.md).
+Ein Eintrag `vue-router@…` bestätigt, dass das Paket installiert ist. Falls der Eintrag fehlt, [installiere Vue Router](vue-router.md#nötig-vue-router-installieren).
 
 ## [nötig] Ordner für API und Vue-Logik anlegen
 

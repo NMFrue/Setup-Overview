@@ -4,13 +4,21 @@ Ergänze die Aufgabenseite um ein Formular zum Anlegen und Bearbeiten, eine wied
 
 ## dependencies.
 
-### REST-API und Vue-Anbindung
+### Lokale REST-API für Aufgaben
 
 ```powershell
-Test-Path -LiteralPath 'server/tasks.mjs', 'src/composables/useTasks.ts' -PathType Leaf
+Test-Path -LiteralPath 'server/tasks.mjs' -PathType Leaf
 ```
 
-Die Ausgabe sollte zweimal `True` lauten. Fehlt eine Datei, folge zuerst der [Anleitung zur REST-API und Vue-Anbindung](vue-rest-crud.md).
+`True` bestätigt, dass die Serverdatei vorhanden ist. Bei `False` folge der [Anleitung zur REST-API](vue-rest-crud.md).
+
+### Verbindung der Vue-Aufgabenseite zur REST-API
+
+```powershell
+Test-Path -LiteralPath 'src/composables/useTasks.ts' -PathType Leaf
+```
+
+`True` bestätigt, dass das Composable für Laden und Speichern vorhanden ist. Bei `False` setze beim [Anbinden der API an Vue](vue-rest-crud.md#nötig-typisierten-api-client-schreiben) an und arbeite das Kapitel zu Ende.
 
 ## [nötig] Ordner für Komponenten und Validierung anlegen
 

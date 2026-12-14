@@ -15,21 +15,27 @@ Um Vue.js zu installieren und betriebsbereit einzurichten, müssen folgende Schr
 
 ## dependencies.
 
-Um dieses Projekt zu installieren ist eine andere installation vorraussetzung
+Prüfe die Voraussetzungen von oben nach unten. Fehlt etwas, folge zuerst der verlinkten Anleitung und wiederhole die betreffende Prüfung.
 
-### node.js
+### Node.js
 
-Checke ob Node.js installiert und bereit ist
-```markdown
-<befehl um zu checken ob node.js installiert ist
+```powershell
+node --version
 ```
 
-Interpretation: Wenn xy zu sehen ist, ist es korrekt installiert.
+Die Ausgabe zeigt die Node.js-Version. Fehlt der Befehl oder ist die Version zu alt, folge der [Anleitung für Node.js](node-js-windows.md).
 
-Wenn es nicht installiert ist folge zunächst die anleitung (Anleitung für Node.js)[pfad zur anleitung]
+### npm
 
+```powershell
+npm.cmd --version
+```
+
+Die Ausgabe zeigt die npm-Version. Wenn der Befehl fehlt, folge der [Anleitung zur npm-Installation](node-js-windows.md).
 
 ````
+
+Gib jeder Voraussetzung einen eigenen Unterabschnitt mit einem Prüfbefehl. Schreibe direkt darunter, woran man den Erfolg erkennt und welcher Schritt bei einer fehlenden Voraussetzung folgt.
 
 Die Schritte Selber müssen auf eine dieser Arten definiert werden
 
@@ -107,9 +113,11 @@ Arbeite die Kapitel in dieser Reihenfolge ab. Führe die PowerShell-Befehle einz
 
 1. [Vue 3 mit Composition API und TypeScript](vue-composition-typescript.md)
 2. [Git einrichten und den Projektverlauf in Commits festhalten](git-projektverlauf.md)
-3. [Vue Router einrichten und bei Bedarf Pinia verwenden](vue-router-pinia.md)
+3. [Vue Router für die Navigation einrichten](vue-router.md)
 4. [REST-API anbinden, CRUD vorbereiten und Ladezustände anzeigen](vue-rest-crud.md)
 5. [Wiederverwendbare Komponenten, Formularvalidierung, Suche, Filter und Pagination](vue-listen-und-formulare.md)
 6. [Das Projekt mit SCSS gestalten](vue-scss.md)
 7. [Unit-Tests mit Vitest und einen E2E-Test mit Playwright ausführen](vue-tests.md)
 8. [Produktionsbuild mit Vite erzeugen und lokal prüfen](vite-produktionsbuild.md)
+
+Optional nach Kapitel 3: [Gemeinsamen Vue-Zustand mit Pinia verwalten](vue-pinia.md).

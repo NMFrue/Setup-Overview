@@ -4,14 +4,21 @@ Dieses Kapitel legt das Grundprojekt für eine Aufgabenliste an. Eine Vue-Kompon
 
 ## dependencies.
 
-### Node.js und npm
+### Node.js
 
 ```powershell
 node --version
+```
+
+Node.js sollte `v22.18.0` oder neuer aus der Reihe `v22` beziehungsweise mindestens `v24.12.0` sein. Falls der Befehl fehlt oder die Version zu alt ist, folge der [Node.js-Anleitung](node-js-windows.md).
+
+### npm
+
+```powershell
 npm.cmd --version
 ```
 
-Node.js sollte `v22.18.0` oder neuer aus der Reihe `v22` beziehungsweise mindestens `v24.12.0` sein. npm gibt eine eigene Versionsnummer aus. Falls ein Befehl fehlt oder die Node.js-Version zu alt ist, folge der [Node.js- und npm-Anleitung](node-js-windows.md).
+Eine Versionsnummer bestätigt, dass npm verfügbar ist. Wenn der Befehl fehlt, folge der [Anleitung zur Installation von npm mit Node.js](node-js-windows.md).
 
 Für die Projekterstellung und Paketinstallation braucht npm Zugriff auf `registry.npmjs.org` und Schreibzugriff auf seinen lokalen Cache.
 

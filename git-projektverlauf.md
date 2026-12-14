@@ -4,13 +4,21 @@ Lege einen ersten Commit für das lauffähige Grundprojekt an. Halte weitere Än
 
 ## dependencies.
 
-### Vue-Grundprojekt
+### Vue-Projektordner
 
 ```powershell
-Test-Path -LiteralPath 'package.json', 'src/App.vue' -PathType Leaf
+Test-Path -LiteralPath 'package.json' -PathType Leaf
 ```
 
-Zwei Zeilen mit `True` zeigen, dass PowerShell im vorbereiteten Projektordner geöffnet ist. Fehlen die Dateien, folge der [Anleitung für Vue mit TypeScript](vue-composition-typescript.md).
+`True` bestätigt, dass die Projektdatei im aktuellen Ordner liegt. Bei `False` öffne PowerShell im Projektordner oder [lege das TypeScript-Grundprojekt an](vue-composition-typescript.md).
+
+### Vue-App
+
+```powershell
+Test-Path -LiteralPath 'src/App.vue' -PathType Leaf
+```
+
+`True` bestätigt, dass die App-Komponente vorhanden ist. Bei `False` folge dem Schritt [App mit der Aufgabenseite verbinden](vue-composition-typescript.md#nötig-app-mit-der-aufgabenseite-verbinden).
 
 ### Git
 
@@ -112,4 +120,4 @@ git log --oneline --graph
 git status --short
 ```
 
-Der Verlauf sollte die abgeschlossenen Schritte in verständlichen Commits zeigen. Eine leere Ausgabe bei `git status --short` bedeutet, dass der Arbeitsbaum sauber ist. Als Nächstes folgt [Vue Router mit optionalem Pinia](vue-router-pinia.md).
+Der Verlauf sollte die abgeschlossenen Schritte in verständlichen Commits zeigen. Eine leere Ausgabe bei `git status --short` bedeutet, dass der Arbeitsbaum sauber ist. Als Nächstes folgt die [Navigation mit Vue Router](vue-router.md).

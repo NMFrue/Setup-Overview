@@ -4,13 +4,21 @@ Dieses optionale Kapitel ergänzt Abstände, Navigation und Listenlayout mit SCS
 
 ## dependencies.
 
-### Vue-Aufgabenseite und Komponenten
+### Vue-App
 
 ```powershell
-Test-Path -LiteralPath 'src/App.vue', 'src/components/TaskRow.vue' -PathType Leaf
+Test-Path -LiteralPath 'src/App.vue' -PathType Leaf
 ```
 
-Erwartet werden zwei Zeilen mit `True`. Falls `TaskRow.vue` fehlt, folge der [Anleitung für Formulare und Listen](vue-listen-und-formulare.md).
+`True` bestätigt, dass du im Vue-Projekt bist. Bei `False` prüfe den Ordner oder [richte das TypeScript-Grundprojekt ein](vue-composition-typescript.md).
+
+### Listenkomponente für die Aufgaben
+
+```powershell
+Test-Path -LiteralPath 'src/components/TaskRow.vue' -PathType Leaf
+```
+
+`True` bestätigt, dass die Listenzeile vorhanden ist. Bei `False` folge der [Anleitung für Formulare und Listen](vue-listen-und-formulare.md), bevor du das Listenlayout gestaltest.
 
 ## [skippable] Sass installieren #scss
 

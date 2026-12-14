@@ -4,14 +4,45 @@ Vite baut die Vue-App als statische Dateien unter `dist/`. Die lokale Vorschau d
 
 ## dependencies.
 
-### Vue-Projekt und Übungs-API
+### Vue-Projektordner
 
 ```powershell
-npm.cmd pkg get scripts.build scripts.preview scripts.api
+Test-Path -LiteralPath 'package.json' -PathType Leaf
+```
+
+`True` bestätigt, dass die Projektdatei im aktuellen Ordner liegt. Bei `False` öffne PowerShell im Projektordner oder [lege das TypeScript-Grundprojekt an](vue-composition-typescript.md).
+
+### Build-Skript
+
+```powershell
+npm.cmd pkg get scripts.build
+```
+
+Die Ausgabe sollte den Build-Befehl zeigen, den das TypeScript-Setup erzeugt hat. Falls er fehlt, prüfe das [TypeScript-Grundprojekt](vue-composition-typescript.md).
+
+### Skript für die lokale Vite-Vorschau
+
+```powershell
+npm.cmd pkg get scripts.preview
+```
+
+Die erwartete Ausgabe ist `"vite preview"`. Falls der Befehl fehlt, prüfe die Skripte des [TypeScript-Grundprojekts](vue-composition-typescript.md).
+
+### Übungs-API für die lokale Vorschau
+
+```powershell
+npm.cmd pkg get scripts.api
+```
+
+Die erwartete Ausgabe ist `"node server/tasks.mjs"`. Falls der Befehl fehlt, folge der [Anleitung zur REST-API](vue-rest-crud.md).
+
+### Aufgabenformular für die Browserprüfung
+
+```powershell
 Test-Path -LiteralPath 'src/components/TaskForm.vue' -PathType Leaf
 ```
 
-`scripts.build`, `scripts.preview` und `scripts.api` sollten einen Befehl enthalten. `Test-Path` sollte `True` ausgeben. Fehlt `build` oder `preview`, prüfe das [TypeScript-Grundprojekt](vue-composition-typescript.md). Fehlt `api`, folge der [REST-Anleitung](vue-rest-crud.md). Bei fehlendem Formular folge der [Anleitung für Formulare und Listen](vue-listen-und-formulare.md).
+`True` bestätigt, dass das Formular aus der Beispiel-App vorhanden ist. Bei `False` [ergänze Formular und Listenansicht](vue-listen-und-formulare.md).
 
 ## [skippable] Abhängigkeiten aus dem Lockfile installieren
 

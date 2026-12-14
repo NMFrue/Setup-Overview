@@ -4,14 +4,55 @@ Vitest prüft die Validierung, das Debouncing und die Pagination. Playwright öf
 
 ## dependencies.
 
-### Fertige Aufgabenliste mit REST-API
+Prüfe die Voraussetzungen von oben nach unten in PowerShell im Projektordner. Wenn eine Prüfung fehlschlägt, folge dem Link im betreffenden Abschnitt und wiederhole die Prüfung, bevor du weitermachst.
+
+### Vue-3-Grundprojekt mit TypeScript
 
 ```powershell
-Test-Path -LiteralPath 'server/tasks.mjs', 'src/composables/useTaskQuery.ts', 'src/components/TaskForm.vue' -PathType Leaf
+Test-Path -LiteralPath 'src/main.ts' -PathType Leaf
+```
+
+`True` bestätigt, dass der TypeScript-Einstiegspunkt vorhanden ist. Bei `False` öffne PowerShell im richtigen Projektordner oder [lege das TypeScript-Grundprojekt an](vue-composition-typescript.md).
+
+### REST-API für den Playwright-Test
+
+```powershell
+Test-Path -LiteralPath 'server/tasks.mjs' -PathType Leaf
+```
+
+`True` bestätigt, dass das lokale Backend vorhanden ist. Bei `False` [richte die REST-API und den Vite-Proxy ein](vue-rest-crud.md).
+
+### Titelvalidierung für den Vitest-Test
+
+```powershell
+Test-Path -LiteralPath 'src/validation/task.ts' -PathType Leaf
+```
+
+`True` bestätigt, dass die Validierungsfunktion vorhanden ist. Bei `False` [definiere die Regeln für den Aufgabentitel](vue-listen-und-formulare.md#nötig-regeln-für-den-aufgabentitel-definieren).
+
+### Aufgabenformular für den Playwright-Test
+
+```powershell
+Test-Path -LiteralPath 'src/components/TaskForm.vue' -PathType Leaf
+```
+
+`True` bestätigt, dass die Formularkomponente vorhanden ist. Bei `False` [erstelle das Aufgabenformular](vue-listen-und-formulare.md#nötig-ein-formular-für-anlegen-und-bearbeiten-schreiben) und verbinde es mit der Aufgabenseite wie im selben Kapitel beschrieben.
+
+### Suche, Filter und Pagination für den Vitest-Test
+
+```powershell
+Test-Path -LiteralPath 'src/composables/useTaskQuery.ts' -PathType Leaf
+```
+
+`True` bestätigt, dass die Listenlogik vorhanden ist. Bei `False` [implementiere Debouncing, Filter und Pagination](vue-listen-und-formulare.md#nötig-debouncing-statusfilter-und-pagination-umsetzen).
+
+### Erfolgreicher Typcheck vor der Testinstallation
+
+```powershell
 npm.cmd run type-check
 ```
 
-Die drei Prüfungen geben `True` aus, der Typcheck endet ohne Fehler. Fehlt der Server, folge der [REST-Anleitung](vue-rest-crud.md). Fehlen Listenlogik oder Formular, folge der [Anleitung für Formulare und Listen](vue-listen-und-formulare.md).
+Fahre mit der Testinstallation fort, sobald der Typcheck ohne Fehler endet. Falls das Skript fehlt, folge dem [TypeScript-Prüfschritt im Grundprojekt](vue-composition-typescript.md#nötig-typescript-prüfen). Bei einem Typfehler öffne die im Fehler genannte Datei und prüfe sie gegen das entsprechende Kapitel.
 
 ## [nötig] Vitest installieren
 

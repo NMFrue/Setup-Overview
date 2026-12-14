@@ -4,16 +4,23 @@ Mit dieser Anleitung erstellst du ein Vue-3-Projekt mit JavaScript und öffnest 
 
 ## dependencies.
 
-### Node.js und npm
+### Node.js
 
-Öffne das Windows-Startmenü, suche nach **Windows PowerShell** und öffne die App. Führe die beiden Befehle nacheinander aus.
+Öffne das Windows-Startmenü, suche nach **Windows PowerShell** und öffne die App.
 
 ```powershell
 node --version
+```
+
+Für das aktuelle Vue-Setup muss der Befehl eine Node.js-Version aus der Reihe `v22` ab `v22.18.0` oder eine Version ab `v24.12.0` anzeigen. Wenn der Befehl fehlt oder Node.js zu alt ist, folge der [Node.js-Anleitung](node-js-windows.md). [Versionsanforderung von Vue](https://vuejs.org/guide/quick-start.html#creating-a-vue-application)
+
+### npm
+
+```powershell
 npm.cmd --version
 ```
 
-Für das aktuelle Vue-Setup muss der erste Befehl eine Node.js-Version aus der Reihe `v22` ab `v22.18.0` oder eine Version ab `v24.12.0` anzeigen. Der zweite Befehl gibt die npm-Version aus, zum Beispiel `10.9.3`. Wenn ein Befehl fehlt oder Node.js zu alt ist, folge zuerst der [Anleitung zur Installation von Node.js und npm](node-js-windows.md). Die Versionsanforderung steht im [offiziellen Vue-Schnellstart](https://vuejs.org/guide/quick-start.html#creating-a-vue-application).
+Eine Ausgabe wie `10.9.3` bestätigt, dass npm verfügbar ist. Wenn der Befehl fehlt, folge der [Anleitung zur Installation von npm mit Node.js](node-js-windows.md).
 
 ## [nötig] Zielordner prüfen
 
