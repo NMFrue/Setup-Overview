@@ -28,6 +28,8 @@ Das npm-Skript `api` startet den Node.js-Server in den nächsten Schritten.
 
 Datei: `/server/tasks.mjs`
 
+Lege die Datei neu an.
+
 ```js
 import { randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
@@ -123,9 +125,11 @@ server.listen(port, '127.0.0.1', () => {
 npm.cmd run api
 ```
 
-Lass dieses Fenster geöffnet. Öffne für die folgenden Befehle eine zweite PowerShell im Projektordner.
+Warte auf `Aufgaben-API auf http://127.0.0.1:3001/api/tasks`. Lass dieses Fenster mit dem laufenden Server geöffnet. Öffne für die folgenden Befehle eine zweite PowerShell im Projektordner.
 
 ## [nötig] CRUD direkt gegen die API prüfen
+
+Führe die Zeilen nacheinander aus. Halte an, wenn eine Anfrage fehlschlägt. Die späteren Befehle verwenden die ID der gerade angelegten Testaufgabe.
 
 ```powershell
 $tasksUrl = 'http://127.0.0.1:3001/api/tasks'
@@ -143,7 +147,7 @@ Die Liste enthält anfangs sechs Aufgaben. `PUT` und der anschließende `GET` ze
 
 Datei: `/vite.config.ts`
 
-Das ist die vollständige Konfiguration für das Übungsprojekt. In einer eigenen Vite-Konfiguration kannst du den Eintrag `server.proxy` in das bestehende Objekt übernehmen.
+Ersetze für das Übungsprojekt den bisherigen Dateiinhalt. Wenn du bereits eigene Vite-Einstellungen hast, ergänze stattdessen den Eintrag `server.proxy` aus dem Beispiel.
 
 ```ts
 import vue from '@vitejs/plugin-vue'
@@ -164,6 +168,8 @@ Der Browser ruft `/api` auf der gleichen Adresse wie die Vue-App auf. Vite leite
 ## [nötig] Typisierten API-Client schreiben
 
 Datei: `/src/api/tasks.ts`
+
+Lege die Datei neu an.
 
 ```ts
 import type { Task, TaskInput } from '../types/task'
@@ -206,6 +212,8 @@ export async function deleteTask(id: string): Promise<void> {
 ## [nötig] API-Daten und Zustand in einem Composable bündeln
 
 Datei: `/src/composables/useTasks.ts`
+
+Lege die Datei neu an.
 
 ```ts
 import { onMounted, onUnmounted, ref } from 'vue'
@@ -288,6 +296,8 @@ Der erste Abruf läuft beim Einblenden der Seite. Beim Verlassen der Seite wird 
 
 Datei: `/src/views/TasksView.vue`
 
+Ersetze den bisherigen Dateiinhalt.
+
 ```vue
 <script setup lang="ts">
 import { useTasks } from '../composables/useTasks'
@@ -311,11 +321,18 @@ const { tasks, loading, loadError, load } = useTasks()
 
 Eine leere Liste ist eine erfolgreiche Antwort mit null Aufgaben. Bei einem Fehler kann der Nutzer den Abruf wiederholen.
 
-## [nötig] Laden und Fehlerbehandlung im Browser prüfen
+## [nötig] Typen der API-Anbindung prüfen
 
 ```powershell
 npm.cmd run type-check
+```
+
+Starte den Entwicklungsserver nach einem Typcheck ohne Fehler. Die API läuft weiter in der ersten PowerShell.
+
+## [nötig] Laden und Fehlerbehandlung im Browser prüfen
+
+```powershell
 npm.cmd run dev
 ```
 
-Die Seite sollte die Aufgaben vom Server anzeigen. Beende die API im ersten Fenster mit `Strg+C` und lade die Seite neu. Die Fehlermeldung sollte erscheinen. Starte die API erneut und klicke im Browser auf `Erneut versuchen`. Jetzt sollte die Liste wieder erscheinen. Bewahre diesen Stand bei Bedarf in einem Git-Commit auf und fahre mit [Formular, Suche und Liste](vue-listen-und-formulare.md) fort.
+Öffne die Adresse aus `Local`. Du solltest die sechs Aufgaben vom Server sehen. Beende die API im ersten Fenster mit `Strg+C` und lade die Seite neu. Du solltest „Die Aufgaben konnten nicht geladen werden.“ sehen. Starte die API im ersten Fenster mit `npm.cmd run api` erneut. Klicke im Browser auf `Erneut versuchen`. Jetzt sollte die Liste wieder erscheinen. Bewahre diesen Stand bei Bedarf in einem Git-Commit auf und fahre mit [Formular, Suche und Liste](vue-listen-und-formulare.md) fort.

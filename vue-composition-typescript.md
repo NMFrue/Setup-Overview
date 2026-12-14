@@ -13,29 +13,77 @@ npm.cmd --version
 
 Node.js sollte `v22.18.0` oder neuer aus der Reihe `v22` beziehungsweise mindestens `v24.12.0` sein. npm gibt eine eigene Versionsnummer aus. Falls ein Befehl fehlt oder die Node.js-Version zu alt ist, folge der [Node.js- und npm-Anleitung](node-js-windows.md).
 
+Für die Projekterstellung und Paketinstallation braucht npm Zugriff auf `registry.npmjs.org` und Schreibzugriff auf seinen lokalen Cache.
+
 ## [skippable] TypeScript-Grundprojekt erzeugen
 
-Öffne PowerShell in einem leeren Zielordner. Falls du schon ein TypeScript-Projekt mit `create-vue` angelegt hast, öffne stattdessen dessen Ordner und steige beim nächsten Schritt ein. In diesem Workspace ist `neu` ein Beispiel für ein solches Grundprojekt.
+Führe den Befehl in PowerShell im leeren Zielordner aus. Falls dort noch kein PowerShell-Fenster geöffnet ist, öffne den Ordner im Datei-Explorer, tippe `powershell` in die Adressleiste und drücke Enter. Falls du schon ein TypeScript-Projekt mit `create-vue` angelegt hast, öffne PowerShell in dessen Ordner und steige beim Schritt „Projektdateien prüfen“ ein.
 
 ```powershell
 npm.cmd create vue@latest . '--' --typescript
 ```
 
-Der Punkt bezeichnet den aktuellen Ordner. Bestätige bei Bedarf die Installation von `create-vue` mit `y`. Wenn ein Paketname abgefragt wird, gib `vue-aufgaben` ein. Brich eine Nachfrage zum Löschen vorhandener Dateien mit `Strg+C` ab. [Offizieller Vue-Schnellstart](https://vuejs.org/guide/quick-start.html#creating-a-vue-application)
+Der Punkt bezeichnet den aktuellen Ordner. `--typescript` aktiviert TypeScript. Bestätige bei Bedarf die Installation von `create-vue` mit `y`. Wenn ein Paketname abgefragt wird, gib `vue-aufgaben` ein. Falls der Assistent weitere optionale Funktionen anbietet, lasse sie für dieses Grundprojekt weg. Brich eine Nachfrage zum Löschen vorhandener Dateien mit `Strg+C` ab.
 
-## [nötig] Abhängigkeiten installieren und Quellordner vorbereiten
+Während des Downloads kann npm eine Weile ohne Ausgabe bleiben. Wenn nach etwa zwei Minuten weder eine Ausgabe noch eine Rückfrage erscheint, brich mit `Strg+C` ab und prüfe die Registry-Verbindung im nächsten Schritt. Fahre nach erfolgreicher Projekterstellung mit der Prüfung der Projektdateien fort. [Offizieller Vue-Schnellstart](https://vuejs.org/guide/quick-start.html#creating-a-vue-application)
+
+## [skippable] Registry-Verbindung bei einem Downloadfehler prüfen
+
+Führe diesen Schritt aus, wenn der Download ohne Ausgabe hängt oder npm einen Fehler für `registry.npmjs.org` meldet, zum Beispiel `EACCES` für die Anfrage an `create-vue`.
+
+```powershell
+npm.cmd ping --fetch-retries=0 --fetch-timeout=10000
+```
+
+`PONG` zeigt, dass npm die Registry erreicht. Schlägt die Prüfung fehl, setze die Projekterstellung aus und wiederhole den Download, sobald die Registry erreichbar ist. Meldet npm zusätzlich ein Problem beim Schreiben der lokalen Logdatei, kannst du unabhängig davon den Cache im nächsten Schritt prüfen.
+
+## [skippable] Lokalen npm-Cache bei einem Zugriffsfehler prüfen
+
+Führe diesen Schritt aus, wenn npm meldet, dass es eine Logdatei im lokalen Cache nicht schreiben konnte.
+
+```powershell
+$npmCache = npm.cmd config get cache
+$npmCache
+Get-Acl -LiteralPath $npmCache -ErrorAction Stop
+```
+
+Der ausgegebene Pfad ist der npm-Cache. `Get-Acl` zeigt die Zugriffsregeln für diesen Ordner. Halte an, wenn PowerShell dabei einen Berechtigungsfehler meldet, etwa „Zugriff verweigert“ oder `UnauthorizedAccessException`. Falls die Regeln angezeigt werden, kannst du unter **Eigenschaften → Sicherheit** im Datei-Explorer die Schreibrechte deines Windows-Kontos überprüfen.
+
+Wenn npm beide Probleme meldet, führe beide Prüfungen aus. Für den nächsten Versuch muss `npm.cmd ping` mit `PONG` antworten und dein Windows-Konto den Cache beschreiben können. Falls du die Zugriffsrechte auf einem verwalteten PC nicht selbst prüfen kannst, wende dich damit an den IT-Support.
+
+## [nötig] Projektdateien prüfen
+
+```powershell
+Get-Location
+Test-Path -LiteralPath 'package.json', 'src/main.ts', 'tsconfig.json' -PathType Leaf
+```
+
+Die Pfadangabe sollte den gewünschten Projektordner zeigen. Die drei folgenden Zeilen sollten jeweils `True` anzeigen. Sie gehören in dieser Reihenfolge zu `package.json`, `src/main.ts` und `tsconfig.json`. Bei `False` prüfe den Ordner und ob die Erstellung abgeschlossen wurde, bevor du die Pakete installierst.
+
+## [nötig] Abhängigkeiten installieren
 
 ```powershell
 npm.cmd install
+```
+
+Warte, bis die PowerShell-Eingabeaufforderung wieder erscheint. Falls die Paketinstallation fehlschlägt, halte bei diesem Schritt an.
+
+## [nötig] TypeScript-Skript prüfen und Quellordner vorbereiten
+
+```powershell
 npm.cmd pkg get scripts.type-check
 New-Item -ItemType Directory -Force -Path 'src/types', 'src/views' | Out-Null
 ```
 
-Die Ausgabe für `scripts.type-check` sollte `vue-tsc --build` enthalten. Die Ordner sind für das Datenmodell und die Seiten der App vorgesehen.
+Führe die Befehle einzeln aus. `npm.cmd pkg get` sollte `vue-tsc --build` ausgeben. Fahre mit dem Anlegen der Ordner fort, sobald das Skript vorhanden ist. Die Ordner sind für das Datenmodell und die Seiten der App vorgesehen.
+
+Die Dateipfade in den folgenden Schritten beginnen im Projektordner. `/src/types/task.ts` ist also die Datei `task.ts` im Unterordner `src/types`. Kopiere jeweils den gesamten Codeblock in die angegebene Datei. Wenn du den Windows-Editor verwendest, wähle beim Speichern einer neuen Datei den Dateityp **Alle Dateien** und gib den gezeigten Dateinamen mit Endung ein.
 
 ## [nötig] Datenmodell definieren
 
 Datei: `/src/types/task.ts`
+
+Lege die Datei neu an.
 
 ```ts
 export interface TaskInput {
@@ -48,11 +96,13 @@ export interface Task extends TaskInput {
 }
 ```
 
-`TaskInput` beschreibt die Felder, die das Formular an die API sendet. Eine gespeicherte `Task` hat zusätzlich eine ID.
+`TaskInput` beschreibt Titel und Status einer neuen Aufgabe. Eine `Task` hat zusätzlich eine ID, anhand derer Vue sie in der Liste eindeutig zuordnen kann.
 
 ## [nötig] Eine Seite mit der Composition API schreiben
 
 Datei: `/src/views/TasksView.vue`
+
+Lege die Datei neu an.
 
 ```vue
 <script setup lang="ts">
@@ -82,6 +132,8 @@ const openCount = computed(() => tasks.value.filter((task) => !task.done).length
 
 Datei: `/src/App.vue`
 
+Ersetze den bisherigen Dateiinhalt.
+
 ```vue
 <script setup lang="ts">
 import TasksView from './views/TasksView.vue'
@@ -100,6 +152,8 @@ import TasksView from './views/TasksView.vue'
 
 Datei: `/src/main.ts`
 
+Ersetze den bisherigen Dateiinhalt.
+
 ```ts
 import { createApp } from 'vue'
 import App from './App.vue'
@@ -109,11 +163,18 @@ createApp(App).mount('#app')
 
 `mount('#app')` verbindet Vue mit dem Platzhalter aus `index.html`.
 
-## [nötig] Typen und Startseite prüfen
+## [nötig] TypeScript prüfen
 
 ```powershell
 npm.cmd run type-check
+```
+
+Fahre mit dem Start des Entwicklungsservers fort, sobald der Typcheck ohne Fehler abgeschlossen ist.
+
+## [nötig] Entwicklungsserver starten und Startseite prüfen
+
+```powershell
 npm.cmd run dev
 ```
 
-Öffne die Adresse aus der Zeile `Local`. Du solltest zwei Aufgaben und die Angabe `1 offen` sehen. Beende den Server mit `Strg+C`. Richte dann [Git für den Projektverlauf](git-projektverlauf.md) ein.
+Öffne die Adresse aus der Zeile `Local` im Browser. Du solltest die Überschrift „Aufgaben“, die Angabe `1 offen` und die Einträge „Vue ausprobieren“ und „Aufgabenliste aufbauen“ sehen. Beende den Server mit `Strg+C`. Richte dann [Git für den Projektverlauf](git-projektverlauf.md) ein.

@@ -34,14 +34,31 @@ npm.cmd create vue@latest . '--' --default
 
 Der Punkt `.` steht für den aktuellen Ordner. Dort legt `create-vue` die Projektdateien direkt ab. `--default` wählt das JavaScript-Grundprojekt ohne Zusatzfunktionen. Wenn npm fragt, ob es `create-vue` installieren darf, gib `y` ein und drücke Enter. Falls `create-vue` nach einem Paketnamen fragt, gib zum Beispiel `vue-basics` ein. Wenn es anbietet, vorhandene Dateien zu löschen, brich mit `Strg+C` ab, um sie zu behalten. [Dokumentation zu create-vue](https://github.com/vuejs/create-vue#usage)
 
-## [nötig] Pakete installieren und Vue-Version prüfen
+Wenn der Download scheitert, prüfe zuerst [npm-Registry und Cache-Zugriff](vue-composition-typescript.md#skippable-registry-verbindung-bei-einem-downloadfehler-prüfen).
+
+## [nötig] Projektdateien prüfen
+
+```powershell
+Test-Path -LiteralPath 'package.json', 'src/main.js' -PathType Leaf
+```
+
+Zwei Zeilen mit `True` bestätigen, dass beide Dateien im aktuellen Ordner liegen. Bei `False` prüfe den Ordner und den Erstellungsbefehl, bevor du die Pakete installierst.
+
+## [nötig] Pakete installieren
 
 ```powershell
 npm.cmd install
+```
+
+Warte, bis die PowerShell-Eingabeaufforderung wieder erscheint. Fahre nach einer erfolgreichen Installation mit der Versionsprüfung fort.
+
+## [nötig] Vue-Version prüfen
+
+```powershell
 npm.cmd ls vue --depth=0
 ```
 
-Sobald `create-vue` fertig ist, installierst du mit `npm.cmd install` die Pakete im selben Ordner. Die letzte Ausgabe zeigt die installierte Vue-Version, zum Beispiel `vue@3.5.47`.
+Ein Eintrag `vue@3.…` bestätigt, dass Vue 3 im Projekt installiert ist.
 
 ## [nötig] Entwicklungsserver starten und Seite öffnen
 

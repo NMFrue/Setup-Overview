@@ -18,14 +18,23 @@ Beende einen noch laufenden Vite-Server mit `Strg+C`.
 
 ```powershell
 npm.cmd install --save-dev sass
+```
+
+Sass kompiliert die SCSS-Datei zu CSS. Fahre nach Erfolg mit dem Ordner für die Stile fort. [Vite und CSS-Präprozessoren](https://vite.dev/guide/features.html#css-pre-processors)
+
+## [depends on #scss] Ordner für Stile vorbereiten
+
+```powershell
 New-Item -ItemType Directory -Force -Path 'src/assets' | Out-Null
 ```
 
-Sass kompiliert die SCSS-Datei zu CSS. Vite erkennt importierte `.scss`-Dateien direkt. [Vite und CSS-Präprozessoren](https://vite.dev/guide/features.html#css-pre-processors)
+In diesem Ordner speicherst du die SCSS-Datei.
 
 ## [depends on #scss] Projektstile anlegen
 
 Datei: `/src/assets/tasks.scss`
+
+Lege die Datei neu an.
 
 ```scss
 $space: 0.75rem;
@@ -104,4 +113,4 @@ Durch den Import lädt Vite die Stile für beide Routen. Er funktioniert auch, w
 npm.cmd run dev
 ```
 
-Starte bei Bedarf die API wie in der [REST-Anleitung](vue-rest-crud.md). Öffne die Aufgabenseite und mache das Browserfenster schmaler. Die Schaltflächen und Filter sollten bei wenig Platz umbrechen. Beende Vite mit `Strg+C` und halte die Änderung in einem eigenen Git-Commit fest. Weiter zu den [Tests](vue-tests.md).
+Starte bei Bedarf die [REST-API in einer zweiten PowerShell](vue-rest-crud.md#nötig-api-starten). Öffne die Adresse aus `Local` und mache das Browserfenster schmaler. Die Schaltflächen und Filter sollten bei wenig Platz umbrechen. Beende Vite mit `Strg+C` und halte die Änderung in einem eigenen Git-Commit fest. Weiter zu den [Tests](vue-tests.md).

@@ -13,18 +13,27 @@ npm.cmd run type-check
 
 Die drei Prüfungen geben `True` aus, der Typcheck endet ohne Fehler. Fehlt der Server, folge der [REST-Anleitung](vue-rest-crud.md). Fehlen Listenlogik oder Formular, folge der [Anleitung für Formulare und Listen](vue-listen-und-formulare.md).
 
-## [nötig] Vitest installieren und Unit-Test-Skript anlegen
+## [nötig] Vitest installieren
 
 ```powershell
 npm.cmd install --save-dev vitest
+```
+
+Fahre mit dem Testskript fort, sobald npm Vitest erfolgreich installiert hat. [Vitest installieren](https://vitest.dev/guide/)
+
+## [nötig] Unit-Test-Skript anlegen
+
+```powershell
 npm.cmd pkg set 'scripts.test:unit=vitest run'
 ```
 
-`vitest run` führt die Tests einmal aus und beendet sich danach. [Vitest installieren](https://vitest.dev/guide/)
+`vitest run` führt die Tests einmal aus und beendet sich danach.
 
 ## [nötig] Vitest auf Unit-Tests beschränken
 
 Datei: `/vitest.config.ts`
+
+Lege die Datei neu an.
 
 ```ts
 import { defineConfig } from 'vitest/config'
@@ -39,6 +48,8 @@ Diese Konfiguration sammelt Logiktests im Quellordner. Die Browser-Tests überni
 ## [nötig] Titelvalidierung testen
 
 Datei: `/src/validation/task.test.ts`
+
+Lege die Datei neu an.
 
 ```ts
 import { describe, expect, it } from 'vitest'
@@ -63,6 +74,8 @@ Die Tests decken leere Eingaben und beide Längengrenzen ab.
 ## [nötig] Debouncing und Pagination testen
 
 Datei: `/src/composables/useTaskQuery.test.ts`
+
+Lege die Datei neu an.
 
 ```ts
 import { effectScope, nextTick, ref } from 'vue'
@@ -129,20 +142,36 @@ npm.cmd run test:unit
 
 Vitest sollte zwei Testdateien mit insgesamt vier bestandenen Tests melden.
 
-## [nötig] Playwright und Chromium installieren
+## [nötig] Playwright installieren
 
 ```powershell
 npm.cmd install --save-dev @playwright/test
+```
+
+Fahre nach erfolgreicher Installation mit dem Browser-Download fort. Bei einem Fehler beim Paketdownload prüfe [npm-Registry und Cache-Zugriff](vue-composition-typescript.md#skippable-registry-verbindung-bei-einem-downloadfehler-prüfen).
+
+## [nötig] Chromium für Playwright herunterladen
+
+```powershell
 npx.cmd playwright install chromium
+```
+
+Warte, bis Playwright den Browser bereitgestellt hat. Scheitert der Download, behebe die gemeldete Ursache und wiederhole diesen Befehl, bevor du den E2E-Test startest. [Playwright installieren](https://playwright.dev/docs/intro)
+
+## [nötig] E2E-Skript und Testordner anlegen
+
+```powershell
 npm.cmd pkg set 'scripts.test:e2e=playwright test'
 New-Item -ItemType Directory -Force -Path 'e2e' | Out-Null
 ```
 
-Playwright lädt eine passende Chromium-Version und führt den Browser-Test mit `test:e2e` aus. [Playwright installieren](https://playwright.dev/docs/intro)
+Das npm-Skript startet Playwright. Im Ordner `e2e` legst du den Browsertest an.
 
 ## [nötig] Start der Testserver konfigurieren
 
 Datei: `/playwright.config.ts`
+
+Lege die Datei neu an.
 
 ```ts
 import { defineConfig } from '@playwright/test'
@@ -174,6 +203,8 @@ Playwright startet App und API, wartet auf beide URLs und beendet die Prozesse n
 ## [nötig] Einen CRUD-Ablauf im Browser testen
 
 Datei: `/e2e/tasks.spec.ts`
+
+Lege die Datei neu an.
 
 ```ts
 import { expect, test } from '@playwright/test'
@@ -214,4 +245,4 @@ Der Test benutzt dieselben Bedienelemente wie ein Nutzer. Das Neuladen und die S
 npm.cmd run test:e2e
 ```
 
-Playwright sollte `1 passed` melden. Die Testdateien, Konfiguration und das aktualisierte `package-lock.json` gehören in den Test-Commit. Weiter mit dem [Vite-Produktionsbuild](vite-produktionsbuild.md).
+Playwright sollte `1 passed` melden. Falls ein Testserver wegen eines belegten Ports scheitert, prüfe, ob noch eine eigene Testinstanz auf Port `3002` oder `4174` läuft. Beende diese Instanz und wiederhole den Test. Die Testdateien, Konfiguration und das aktualisierte `package-lock.json` gehören in den Test-Commit. Weiter mit dem [Vite-Produktionsbuild](vite-produktionsbuild.md).

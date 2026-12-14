@@ -24,6 +24,8 @@ Benutze dafür ein eigenes PowerShell-Fenster, wenn API und Entwicklungsserver b
 
 Datei: `/src/validation/task.ts`
 
+Lege die Datei neu an.
+
 ```ts
 export function validateTaskTitle(title: string): string {
   const length = title.trim().length
@@ -38,6 +40,8 @@ Die Funktion prüft dieselben Grenzen wie das Backend. Die getrennte Funktion l�
 ## [nötig] Ein Formular für Anlegen und Bearbeiten schreiben
 
 Datei: `/src/components/TaskForm.vue`
+
+Lege die Datei neu an.
 
 ```vue
 <script setup lang="ts">
@@ -90,6 +94,8 @@ Die Komponente erhält Daten über Props und meldet das Ergebnis über typisiert
 
 Datei: `/src/components/TaskRow.vue`
 
+Lege die Datei neu an.
+
 ```vue
 <script setup lang="ts">
 import type { Task } from '../types/task'
@@ -113,6 +119,8 @@ Die Seite verwendet dieselbe Komponente für jede Aufgabe. Die Seite verbindet d
 ## [nötig] Debouncing, Statusfilter und Pagination umsetzen
 
 Datei: `/src/composables/useTaskQuery.ts`
+
+Lege die Datei neu an.
 
 ```ts
 import { computed, ref, watch } from 'vue'
@@ -158,6 +166,8 @@ Debouncing wartet nach der letzten Eingabe 300 Millisekunden. Jede neue Eingabe 
 ## [nötig] Formular, CRUD und Listenansicht verbinden
 
 Datei: `/src/views/TasksView.vue`
+
+Ersetze den bisherigen Dateiinhalt.
 
 ```vue
 <script setup lang="ts">
@@ -248,11 +258,11 @@ Der Schlüssel des Formulars wechselt beim Bearbeiten einer anderen Aufgabe oder
 npm.cmd run type-check
 ```
 
-Öffne die laufende App. Falls API oder Entwicklungsserver noch fehlen, starte sie wie in der [REST-Anleitung](vue-rest-crud.md) beschrieben. Kontrolliere diese Abläufe.
+Öffne die App nach einem Typcheck ohne Fehler. Falls die Prozesse noch fehlen, starte die [REST-API](vue-rest-crud.md#nötig-api-starten) und den [Vite-Entwicklungsserver](vue-rest-crud.md#nötig-laden-und-fehlerbehandlung-im-browser-prüfen) in jeweils einer eigenen PowerShell. Kontrolliere diese Abläufe.
 
 - `Aufgabe anlegen` mit leeren Eingabefeldern zeigt die Validierung an. Ein gültiger Titel erzeugt einen Eintrag.
 - `Bearbeiten` füllt das Formular mit der gewählten Aufgabe. Ändere Titel oder Status und speichere. Ein Neuladen liest die Änderung vom laufenden Server.
 - `Löschen` entfernt die gewählte Aufgabe. Lege für diese Prüfung zuerst eine Testaufgabe an.
-- Auf Seite 2 bleiben bei sechs Beispieldatensätzen nur die überzähligen Einträge sichtbar. Die Suche nach `vue` und der Filter `Erledigt` zeigen `Vue ausprobieren`. Eine Suche ohne Treffer zeigt einen eigenen Leerzustand.
+- Bei sechs Aufgaben und Status `Alle` stehen auf Seite 1 fünf Einträge und auf Seite 2 ein Eintrag. Tippe danach `vue` in die Suche und wähle `Erledigt`. Du solltest `Vue ausprobieren` sehen. Bei einer Suche ohne Treffer erscheint „Keine Aufgaben passen zur Auswahl.“
 
 [Halte den Zwischenstand in Git fest](git-projektverlauf.md#nötig-nach-jedem-abgeschlossenen-kapitel-einen-commit-festhalten). Danach kannst du [SCSS ergänzen](vue-scss.md) oder mit den [Tests](vue-tests.md) fortfahren.

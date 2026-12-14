@@ -21,11 +21,13 @@ Wenn der Entwicklungsserver noch läuft, beende ihn mit `Strg+C`.
 npm.cmd install vue-router
 ```
 
-Der Befehl fügt Vue Router zu den Abhängigkeiten des Projekts hinzu.
+Fahre mit den Dateiänderungen fort, sobald npm Vue Router erfolgreich installiert hat. Bei einem Downloadfehler prüfe [npm-Registry und Cache-Zugriff](vue-composition-typescript.md#skippable-registry-verbindung-bei-einem-downloadfehler-prüfen).
 
 ## [nötig] Info-Seite anlegen
 
 Datei: `/src/views/InfoView.vue`
+
+Lege die Datei neu an.
 
 ```vue
 <template>
@@ -39,6 +41,8 @@ Die Info-Seite bildet die zweite Route der Aufgaben-App.
 ## [nötig] Routen definieren
 
 Datei: `/src/router.ts`
+
+Lege die Datei neu an.
 
 ```ts
 import { createRouter, createWebHistory } from 'vue-router'
@@ -60,6 +64,8 @@ export const router = createRouter({
 
 Datei: `/src/main.ts`
 
+Ersetze den bisherigen Dateiinhalt.
+
 ```ts
 import { createApp } from 'vue'
 import App from './App.vue'
@@ -73,6 +79,8 @@ createApp(App).use(router).mount('#app')
 ## [nötig] Navigation und Seitenbereich einbauen
 
 Datei: `/src/App.vue`
+
+Ersetze den bisherigen Dateiinhalt.
 
 ```vue
 <script setup lang="ts">
@@ -94,10 +102,17 @@ import { RouterLink, RouterView } from 'vue-router'
 
 `RouterLink` wechselt die Route. `RouterView` zeigt die Komponente der aktuellen Route an.
 
-## [nötig] Navigation prüfen
+## [nötig] Typen der Router-Konfiguration prüfen
 
 ```powershell
 npm.cmd run type-check
+```
+
+Starte den Entwicklungsserver nach einem Typcheck ohne Fehler.
+
+## [nötig] Navigation im Browser prüfen
+
+```powershell
 npm.cmd run dev
 ```
 
@@ -109,14 +124,23 @@ Führe die folgenden Pinia-Schritte aus, wenn eine Einstellung an mehreren Stell
 
 ```powershell
 npm.cmd install pinia @vue/devtools-api
+```
+
+Fahre mit den folgenden Pinia-Schritten nach erfolgreicher Installation fort. [Pinia installieren und einrichten](https://pinia.vuejs.org/getting-started.html)
+
+## [depends on #pinia] Store-Ordner vorbereiten
+
+```powershell
 New-Item -ItemType Directory -Force -Path 'src/stores' | Out-Null
 ```
 
-[Pinia installieren und einrichten](https://pinia.vuejs.org/getting-started.html)
+In diesem Ordner legst du den Store an.
 
 ## [depends on #pinia] Store anlegen
 
 Datei: `/src/stores/preferences.ts`
+
+Lege die Datei neu an.
 
 ```ts
 import { defineStore } from 'pinia'
@@ -134,6 +158,8 @@ Der Store hält die gemeinsame Einstellung `showTips`.
 
 Datei: `/src/main.ts`
 
+Ersetze den bisherigen Dateiinhalt.
+
 ```ts
 import { createPinia } from 'pinia'
 import { createApp } from 'vue'
@@ -148,6 +174,8 @@ createApp(App).use(createPinia()).use(router).mount('#app')
 ## [depends on #pinia] Einstellung auf der Info-Seite bearbeiten
 
 Datei: `/src/views/InfoView.vue`
+
+Ersetze den bisherigen Dateiinhalt.
 
 ```vue
 <script setup lang="ts">
@@ -171,6 +199,8 @@ Das Kontrollkästchen schreibt über `v-model` in den Store.
 ## [depends on #pinia] Einstellung in der App-Hülle lesen
 
 Datei: `/src/App.vue`
+
+Ersetze den bisherigen Dateiinhalt.
 
 ```vue
 <script setup lang="ts">
@@ -196,10 +226,17 @@ const preferences = usePreferencesStore()
 
 Die App-Hülle zeigt den Hinweis an, solange `showTips` aktiv ist.
 
-## [depends on #pinia] Gemeinsamen Zustand prüfen
+## [depends on #pinia] Typen des Stores prüfen
 
 ```powershell
 npm.cmd run type-check
+```
+
+Starte den Entwicklungsserver nach einem Typcheck ohne Fehler.
+
+## [depends on #pinia] Gemeinsamen Zustand im Browser prüfen
+
+```powershell
 npm.cmd run dev
 ```
 

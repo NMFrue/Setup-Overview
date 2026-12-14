@@ -27,7 +27,7 @@ Führe diesen Schritt aus, wenn du das Projekt frisch ausgecheckt hast oder die 
 npm.cmd run build
 ```
 
-Das vom TypeScript-Setup erzeugte Build-Skript prüft die Typen und führt `vite build` aus. Vite legt `dist/index.html` und die gebündelten Dateien an. [Vite-Build](https://vite.dev/guide/build)
+Das vom TypeScript-Setup erzeugte Build-Skript prüft die Typen und führt `vite build` aus. Vite legt `dist/index.html` und die gebündelten Dateien an. Fahre erst nach einem erfolgreichen Build mit der Prüfung und Vorschau fort. [Vite-Build](https://vite.dev/guide/build)
 
 ## [nötig] Build-Dateien prüfen
 
@@ -46,7 +46,7 @@ Falls die API bereits auf Port `3001` läuft, verwende diesen Prozess weiter. An
 npm.cmd run api
 ```
 
-Lass das Fenster mit der API geöffnet.
+Warte auf `Aufgaben-API auf http://127.0.0.1:3001/api/tasks` und lass das Fenster geöffnet.
 
 ## [nötig] Produktionsbuild im Browser aufrufen
 
@@ -56,6 +56,6 @@ Führe folgenden Befehl in einer zweiten PowerShell im Projektordner aus.
 npm.cmd run preview
 ```
 
-Rufe die Adresse aus `Local` im Browser auf. Prüfe die Aufgabenliste und den direkten Aufruf von `/info`. Die Vorschau übernimmt standardmäßig den API-Proxy aus `server.proxy`. [Vite-Vorschau](https://vite.dev/config/preview-options#preview-proxy)
+Rufe die Adresse aus `Local` im Browser auf. Die Aufgabenseite sollte Daten von der laufenden API laden. Gib anschließend `/info` hinter der Basisadresse ein und prüfe, ob direkt die Info-Seite erscheint. Die Vorschau übernimmt standardmäßig den API-Proxy aus `server.proxy`. [Vite-Vorschau](https://vite.dev/config/preview-options#preview-proxy)
 
 Für eine spätere Bereitstellung liefert ein Webserver den Inhalt von `dist/` aus. Er muss `/api/*` an ein Backend weiterleiten und direkte Aufrufe von App-Routen wie `/info` auf `index.html` zurückfallen lassen. `vite preview` ist für die lokale Vorschau vorgesehen. [Statische Bereitstellung mit Vite](https://vite.dev/guide/static-deploy.html), [Vue Router im HTML5-Modus](https://router.vuejs.org/guide/essentials/history-mode.html)

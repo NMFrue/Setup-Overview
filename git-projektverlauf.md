@@ -28,18 +28,25 @@ Start-Process 'https://git-scm.com/install/windows'
 
 Lade den Standalone-Installer für `x64` oder `ARM64` herunter und öffne ihn. Im Assistenten wählst du bei der PATH-Frage **Git from the command line and also from 3rd-party software**. Öffne danach eine neue PowerShell im Projektordner und wiederhole `git --version`. [Offizielle Git-Installation für Windows](https://git-scm.com/install/windows)
 
-## [nötig] Repository und Autor einrichten
+## [nötig] Repository einrichten und Stammordner prüfen
 
 ```powershell
 if (!(Test-Path -LiteralPath '.git')) {
     git init -b main
 }
 git rev-parse --show-toplevel
+```
+
+Der ausgegebene Stammordner sollte dein Projektordner sein. Kläre zuerst, in welchem Repository du bist, falls Git einen anderen Ordner ausgibt.
+
+## [nötig] Autor für dieses Repository einrichten
+
+```powershell
 git config --local user.name (Read-Host 'Name für die Git-Commits')
 git config --local user.email (Read-Host 'E-Mail-Adresse für die Git-Commits')
 ```
 
-Der ausgegebene Repository-Pfad sollte dein Projektordner sein. Name und E-Mail stehen in den Commits und gelten für dieses Repository.
+Gib bei jeder Rückfrage den gewünschten Wert ein und drücke Enter. Name und E-Mail stehen in den Commits und gelten für dieses Repository.
 
 ## [nötig] Regeln für erzeugte Dateien ergänzen
 
@@ -58,7 +65,7 @@ test-results/
 
 Versioniere Quellcode, Konfiguration und `package-lock.json`. Git lässt installierte Pakete, Builds, lokale Einstellungen und Testberichte anhand dieser Regeln außen vor.
 
-## [nötig] Ersten Commit erstellen
+## [nötig] Dateien für den ersten Commit vormerken und prüfen
 
 ```powershell
 git status --short
@@ -90,11 +97,13 @@ Führe diese Befehle nach dem jeweiligen Funktionstest aus. Prüfe, welche Datei
 
 ## [nötig] Den jeweiligen Zwischenstand speichern
 
+Die Beispielnachricht passt nach dem Router-Kapitel. Passe sie vor dem Ausführen an die vorgemerkten Änderungen an.
+
 ```powershell
 git commit -m 'Navigation mit Vue Router einrichten'
 ```
 
-Die Beispielnachricht passt nach dem Router-Kapitel. Passe sie für jeden weiteren Commit an die vorgemerkten Änderungen an, etwa für die REST-Anbindung, die Listenfunktionen oder die Tests.
+Speichere größere Zwischenstände in eigenen Commits, etwa die REST-Anbindung, die Listenfunktionen und die Tests.
 
 ## [nötig] Verlauf am Ende kontrollieren
 

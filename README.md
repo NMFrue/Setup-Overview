@@ -103,7 +103,7 @@ Es ist wichtig, das die Befehle von oben nach unten ausgeführt werden können. 
 
 ### Vue-3-Übungsprojekt mit Aufgabenliste
 
-Arbeite die Kapitel in dieser Reihenfolge ab. Führe die PowerShell-Befehle im Projektordner aus. Wenn du für einen Schritt einen anderen Ordner brauchst, steht er dort. Dateipfade wie `/src/App.vue` beginnen am Projektordner. Wenn ein Schritt eine ganze Datei zeigt, speichere den gezeigten Inhalt unter diesem Pfad.
+Arbeite die Kapitel in dieser Reihenfolge ab. Führe die PowerShell-Befehle einzeln im Projektordner aus. Wenn ein Befehl scheitert, kläre die Ursache vor dem nächsten. Dateipfade wie `/src/App.vue` beginnen am Projektordner. Bei einem Paketdownloadfehler hilft die [Prüfung der npm-Registry und des lokalen Caches](vue-composition-typescript.md#skippable-registry-verbindung-bei-einem-downloadfehler-prüfen).
 
 1. [Vue 3 mit Composition API und TypeScript](vue-composition-typescript.md)
 2. [Git einrichten und den Projektverlauf in Commits festhalten](git-projektverlauf.md)

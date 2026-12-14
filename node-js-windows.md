@@ -29,4 +29,6 @@ npm.cmd --version
 
 Der erste Befehl zeigt die Node.js-Version mit einem `v` am Anfang an. Der zweite zeigt die npm-Version als Zahl an. `npm.cmd` ruft unter Windows direkt den npm-Starter für die Eingabeaufforderung auf und funktioniert auch in PowerShell mit der üblichen Skriptrichtlinie.
 
+Falls einer der Befehle in der neuen PowerShell fehlt, prüfe im Windows-Installer die Optionen **npm package manager** und **Add to PATH**. Wiederhole die Prüfung danach in einer weiteren neu geöffneten PowerShell.
+
 Sobald beide Befehle eine Version ausgeben, fahre mit der [Vue.js-3-Anleitung](vue-js-3-windows.md) fort.
