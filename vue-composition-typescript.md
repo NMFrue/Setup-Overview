@@ -22,9 +22,19 @@ Eine Versionsnummer bestätigt, dass npm verfügbar ist. Wenn der Befehl fehlt, 
 
 Für die Projekterstellung und Paketinstallation braucht npm Zugriff auf `registry.npmjs.org` und Schreibzugriff auf seinen lokalen Cache.
 
-## [skippable] TypeScript-Grundprojekt erzeugen
+## [nötig] Zielordner prüfen #zielordner
 
-Führe den Befehl in PowerShell im leeren Zielordner aus. Falls dort noch kein PowerShell-Fenster geöffnet ist, öffne den Ordner im Datei-Explorer, tippe `powershell` in die Adressleiste und drücke Enter. Falls du schon ein TypeScript-Projekt mit `create-vue` angelegt hast, öffne PowerShell in dessen Ordner und steige beim Schritt „Projektdateien prüfen“ ein.
+Öffne PowerShell in dem Ordner, in dem das Projekt liegt oder entstehen soll. Für ein neues Projekt wählst du einen leeren Ordner. Falls dort noch kein PowerShell-Fenster geöffnet ist, öffne den Ordner im Datei-Explorer, tippe `powershell` in die Adressleiste und drücke Enter.
+
+```powershell
+Get-Location
+```
+
+Die Ausgabe zeigt den Ordner, in dem du die folgenden Befehle ausführst.
+
+## [skippable] TypeScript-Grundprojekt erzeugen #grundprojekt
+
+Führe den Befehl aus, wenn du in einem leeren Ordner startest. Wenn dort schon ein mit `create-vue` erstelltes TypeScript-Projekt liegt, springe zu [Projektdateien prüfen](#nötig-projektdateien-prüfen-projektdateien).
 
 ```powershell
 npm.cmd create vue@latest . '--' --typescript
@@ -32,7 +42,7 @@ npm.cmd create vue@latest . '--' --typescript
 
 Der Punkt bezeichnet den aktuellen Ordner. `--typescript` aktiviert TypeScript. Bestätige bei Bedarf die Installation von `create-vue` mit `y`. Wenn ein Paketname abgefragt wird, gib `vue-aufgaben` ein. Falls der Assistent weitere optionale Funktionen anbietet, lasse sie für dieses Grundprojekt weg. Brich eine Nachfrage zum Löschen vorhandener Dateien mit `Strg+C` ab.
 
-Während des Downloads kann npm eine Weile ohne Ausgabe bleiben. Wenn nach etwa zwei Minuten weder eine Ausgabe noch eine Rückfrage erscheint, brich mit `Strg+C` ab und prüfe die Registry-Verbindung im nächsten Schritt. Fahre nach erfolgreicher Projekterstellung mit der Prüfung der Projektdateien fort. [Offizieller Vue-Schnellstart](https://vuejs.org/guide/quick-start.html#creating-a-vue-application)
+Während des Downloads kann npm eine Weile ohne Ausgabe bleiben. Wenn nach etwa zwei Minuten weder eine Ausgabe noch eine Rückfrage erscheint, brich mit `Strg+C` ab und prüfe die Registry-Verbindung im nächsten Schritt. Springe nach erfolgreicher Projekterstellung zu [Projektdateien prüfen](#nötig-projektdateien-prüfen-projektdateien). [Offizieller Vue-Schnellstart](https://vuejs.org/guide/quick-start.html#creating-a-vue-application)
 
 ## [skippable] Registry-Verbindung bei einem Downloadfehler prüfen
 
@@ -58,14 +68,18 @@ Der ausgegebene Pfad ist der npm-Cache. `Get-Acl` zeigt die Zugriffsregeln für 
 
 Wenn npm beide Probleme meldet, führe beide Prüfungen aus. Für den nächsten Versuch muss `npm.cmd ping` mit `PONG` antworten und dein Windows-Konto den Cache beschreiben können. Falls du die Zugriffsrechte auf einem verwalteten PC nicht selbst prüfen kannst, wende dich damit an den IT-Support.
 
-## [nötig] Projektdateien prüfen
+## [nötig] Projektdateien prüfen #projektdateien
 
 ```powershell
 Get-Location
 Test-Path -LiteralPath 'package.json', 'src/main.ts', 'tsconfig.json' -PathType Leaf
 ```
 
-Die Pfadangabe sollte den gewünschten Projektordner zeigen. Die drei folgenden Zeilen sollten jeweils `True` anzeigen. Sie gehören in dieser Reihenfolge zu `package.json`, `src/main.ts` und `tsconfig.json`. Bei `False` prüfe den Ordner und ob die Erstellung abgeschlossen wurde, bevor du die Pakete installierst.
+Die Pfadangabe sollte den gewünschten Projektordner zeigen. Die drei Prüfzeilen gehören in dieser Reihenfolge zu `package.json`, `src/main.ts` und `tsconfig.json`. `True` bedeutet, dass die jeweilige Datei vorhanden ist. Sobald alle drei Zeilen `True` anzeigen, kannst du die Abhängigkeiten installieren.
+
+- Zeigt PowerShell einen anderen Ordner, springe zurück zu [Zielordner prüfen](#nötig-zielordner-prüfen-zielordner).
+- Zeigt PowerShell den richtigen, leeren Ordner, springe zurück zu [TypeScript-Grundprojekt erzeugen](#skippable-typescript-grundprojekt-erzeugen-grundprojekt). Wenn npm beim Erstellen einen Downloadfehler gemeldet hat, prüfe zuerst die [Registry-Verbindung](#skippable-registry-verbindung-bei-einem-downloadfehler-prüfen).
+- Liegen bereits Dateien im Ordner und das TypeScript-Gerüst fehlt, springe zu [Zielordner prüfen](#nötig-zielordner-prüfen-zielordner). Öffne dort ein vollständiges TypeScript-Projekt oder wähle für eine Neuerstellung einen leeren Ordner. Wiederhole anschließend diese Prüfung.
 
 ## [nötig] Abhängigkeiten installieren
 

@@ -100,6 +100,8 @@ Diese Stati sind möglich:
 
 Es ist wichtig, das die Befehle von oben nach unten ausgeführt werden können. Wenn etwas ausgelassen werden kann, dann müssen die nötigen befehle trozdem funktionieren.
 
+Schreibe bei fehlgeschlagenen Prüfungen direkt dazu, zu welchem Schritt man zurückspringt. Markiere die Zielüberschrift mit einem Tag wie `#zielordner` und verlinke sie. Wenn mehrere Ursachen unterschiedliche Rücksprünge erfordern, gib sie einzeln an.
+
 
 
 ## Anleitungen

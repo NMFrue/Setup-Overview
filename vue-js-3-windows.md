@@ -22,7 +22,7 @@ npm.cmd --version
 
 Eine Ausgabe wie `10.9.3` bestätigt, dass npm verfügbar ist. Wenn der Befehl fehlt, folge der [Anleitung zur Installation von npm mit Node.js](node-js-windows.md).
 
-## [nötig] Zielordner prüfen
+## [nötig] Zielordner prüfen #zielordner
 
 Führe die folgenden Befehle in dem Ordner aus, der die Vue-Projektdateien aufnehmen soll. Falls PowerShell dort noch nicht geöffnet ist, öffne den Ordner im Datei-Explorer, tippe `powershell` in die Adressleiste und drücke Enter.
 
@@ -33,7 +33,7 @@ Get-ChildItem -Force
 
 Der erste Befehl zeigt den aktuellen Ordner. Der zweite listet seinen Inhalt einschließlich versteckter Dateien auf.
 
-## [nötig] Vue-3-Projekt erstellen
+## [nötig] Vue-3-Projekt erstellen #grundprojekt
 
 ```powershell
 npm.cmd create vue@latest . '--' --default
@@ -46,10 +46,15 @@ Wenn der Download scheitert, prüfe zuerst [npm-Registry und Cache-Zugriff](vue-
 ## [nötig] Projektdateien prüfen
 
 ```powershell
+Get-Location
 Test-Path -LiteralPath 'package.json', 'src/main.js' -PathType Leaf
 ```
 
-Zwei Zeilen mit `True` bestätigen, dass beide Dateien im aktuellen Ordner liegen. Bei `False` prüfe den Ordner und den Erstellungsbefehl, bevor du die Pakete installierst.
+Die Pfadangabe sollte den gewünschten Projektordner zeigen. Zwei Zeilen mit `True` bestätigen, dass `package.json` und `src/main.js` vorhanden sind.
+
+- Zeigt PowerShell einen anderen Ordner, springe zurück zu [Zielordner prüfen](#nötig-zielordner-prüfen-zielordner).
+- Zeigt PowerShell den richtigen, leeren Ordner, springe zurück zu [Vue-3-Projekt erstellen](#nötig-vue-3-projekt-erstellen-grundprojekt). Wenn npm beim Erstellen einen Downloadfehler gemeldet hat, prüfe zuerst [npm-Registry und Cache-Zugriff](vue-composition-typescript.md#skippable-registry-verbindung-bei-einem-downloadfehler-prüfen).
+- Liegen bereits Dateien im Ordner und das JavaScript-Gerüst fehlt, springe zu [Zielordner prüfen](#nötig-zielordner-prüfen-zielordner). Wähle für eine Neuerstellung einen leeren Ordner und wiederhole anschließend diese Prüfung.
 
 ## [nötig] Pakete installieren
 
