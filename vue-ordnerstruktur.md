@@ -21,3 +21,25 @@ New-Item -ItemType Directory -Force -Path 'src', 'src/components', 'src/views', 
 ```
 
 Der Befehl ergänzt die fehlenden Ordner im Projektordner. In `src/` sollten danach die zehn genannten Unterordner sichtbar sein.
+
+Erklährung:
+    - components/
+        - Wiederverwendbare UI-Komponenten
+    - views/
+        - Seiten und Routenansichten
+    - features/
+        - Fachlich zusammengehörige Module
+    - composables/
+        - Wiederverwendbare Logik
+    - services/
+        - API-Kommunikation
+    - stores/
+        - Globales State Management
+    - router/
+        - Routing und Guards
+    - types/
+        - TypeScript-Typdefinitionen
+    - utils/
+        - Allgemeine Hilfsfunktionen
+    - assets/
+        - Styles und statische Ressourcen
