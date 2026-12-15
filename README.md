@@ -111,6 +111,7 @@ Schreibe bei fehlgeschlagenen Prüfungen direkt dazu, zu welchem Schritt man zur
 ## Anleitungen
 
 - [Vue.js 3 unter Windows mit JavaScript oder TypeScript einrichten](vue-js-3-windows.md)
+- [Vue-Ordnerstruktur anlegen](vue-ordnerstruktur.md)
 - [TypeScript in einem Vue-Projekt prüfen](vue-composition-typescript.md)
 - [Git für Windows und einen lokalen Projektverlauf einrichten](git-projektverlauf.md)
 - [Vue Router installieren](vue-router.md)
